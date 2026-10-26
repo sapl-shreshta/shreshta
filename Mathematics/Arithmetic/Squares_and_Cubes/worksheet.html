@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Squares & Cubes 🟩🧊</title>
+<style>
+
+  :root{
+    --pink:#ff6ec7; --purple:#a06cd5; --blue:#4cc9f0; --teal:#06d6a0;
+    --yellow:#ffd166; --orange:#ff9e45; --red:#ef476f; --cream:#fff8f0; --ink:#1d2b53;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif;}
+  html,body{overflow-x:hidden;}
+  body{background:linear-gradient(135deg,#fff5e6,#e6f3ff,#f0e6ff);color:var(--ink);padding:20px;}
+  .container{max-width:960px;margin:0 auto;padding-bottom:60px;}
+
+  .nav-top{position:fixed;top:20px;display:flex;gap:15px;z-index:101;}
+  .nav-back{left:20px;} .nav-home{right:20px;}
+  .icon-btn{
+    background:var(--purple);color:white;border:none;border-radius:50%;width:50px;height:50px;
+    font-size:24px;cursor:pointer;box-shadow:0 4px 0 #7a3b97;transition:transform .15s;
+    display:flex;align-items:center;justify-content:center;font-weight:bold;
+  }
+  .icon-btn:hover{transform:translateY(-2px);}
+  .icon-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #7a3b97;}
+
+  header{text-align:center;margin:60px 0 20px;}
+  h1{font-size:clamp(32px,6vw,50px);color:var(--purple);margin-bottom:8px;}
+  .subtitle{font-size:clamp(16px,2.5vw,22px);color:var(--blue);font-weight:bold;}
+  .emoji-row{font-size:clamp(36px,7vw,54px);text-align:center;margin:14px 0;letter-spacing:8px;}
+  .highlight{
+    background:linear-gradient(90deg,#ff6ec7,#ffd166,#06d6a0,#4cc9f0);
+    -webkit-background-clip:text;background-clip:text;color:transparent;font-weight:bold;
+  }
+
+  .guide{
+    display:flex;align-items:center;gap:16px;background:var(--cream);border:3px dashed var(--pink);
+    border-radius:20px;padding:16px 20px;margin:24px 0;box-shadow:0 4px 12px rgba(0,0,0,.06);
+  }
+  .mascot-frame{
+    position:relative;flex:0 0 auto;width:88px;height:88px;border-radius:50%;
+    background:linear-gradient(135deg,var(--yellow),var(--orange));
+    display:flex;align-items:center;justify-content:center;font-size:50px;box-shadow:0 4px 0 #d97b1f;
+  }
+  .guide p{font-size:clamp(14px,2vw,17px);line-height:1.5;font-weight:bold;}
+
+  .topbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;
+    background:white;border-radius:18px;padding:12px 16px;box-shadow:0 4px 12px rgba(0,0,0,.06);}
+  .prog-wrap{flex:1 1 260px;display:flex;flex-direction:column;gap:6px;}
+  .prog-label{font-weight:bold;font-size:15px;}
+  .progress-bar{background:#e6e9f0;border-radius:10px;height:18px;overflow:hidden;}
+  .progress-fill{background:linear-gradient(90deg,var(--teal),var(--blue));height:100%;width:0;transition:width .3s;}
+  a.pdf-btn{background:var(--orange);color:white;text-decoration:none;font-weight:bold;font-size:14px;padding:10px 16px;
+    border-radius:14px;box-shadow:0 4px 0 #cc7620;white-space:nowrap;}
+  a.pdf-btn:hover{transform:translateY(-2px);}
+
+  .section{
+    background:var(--cream);border-radius:22px;padding:24px 22px;margin:28px 0;
+    border:3px solid var(--teal);box-shadow:0 6px 16px rgba(0,0,0,.08);
+  }
+  .section h2{font-size:clamp(20px,3vw,28px);color:var(--pink);margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .section .lead{font-size:clamp(14px,2vw,16px);margin-bottom:16px;line-height:1.5;}
+  .level{display:inline-block;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:999px;color:white;background:var(--blue);}
+  .level.l3{background:var(--purple);}
+
+  .stage{background:white;border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;}
+  svg{max-width:100%;height:auto;}
+  svg.chart{width:100%;max-width:560px;}
+  .info-box{background:#e6fff5;border-left:6px solid var(--teal);border-radius:10px;padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.5;}
+  .info-box.orange{background:#fff2e6;border-color:var(--orange);}
+
+  .msg-box{text-align:center;font-weight:bold;font-size:15px;padding:10px;border-radius:12px;background:#eee;min-height:20px;margin-top:12px;}
+  .msg-box:empty{display:none;}
+  .msg-box.good{background:#d4f7e8;color:#048848;}
+  .msg-box.bad{background:#ffe3ea;color:#c0245a;}
+
+  button.action{
+    background:var(--teal);color:white;border:none;font-weight:bold;font-size:14px;padding:10px 18px;
+    border-radius:14px;cursor:pointer;box-shadow:0 4px 0 #04946e;transition:transform .15s;
+  }
+  button.action:hover{transform:translateY(-2px);}
+  button.action:active{transform:translateY(2px);box-shadow:0 2px 0 #04946e;}
+  button.action.secondary{background:var(--orange);box-shadow:0 4px 0 #cc7620;}
+  button.mini{background:white;border:2px solid var(--purple);color:var(--purple);font-weight:bold;border-radius:10px;padding:4px 10px;cursor:pointer;font-size:14px;}
+  button.mini:hover{background:#f3ebff;}
+  .btnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+
+  /* questions */
+  .qlist{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+  .q{background:white;border-radius:12px;border-left:5px solid var(--blue);padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;}
+  .q .qt{flex:1 1 300px;font-size:15px;line-height:1.45;}
+  .q .qn{font-weight:bold;color:var(--purple);margin-right:4px;}
+  input.ans,select.ans{padding:8px 10px;border:2px solid var(--blue);border-radius:10px;font-size:15px;width:120px;background:white;color:var(--ink);}
+  select.ans{width:auto;min-width:150px;}
+  input.ans:focus,select.ans:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,110,199,.25);}
+  .ans.ok{border-color:var(--teal);background:#d4f7e8;}
+  .ans.no{border-color:var(--red);background:#ffe3ea;}
+  .unit{font-weight:bold;}
+
+  .mcq{background:white;border-radius:12px;border-left:5px solid var(--purple);padding:12px 14px;}
+  .mcq .qt{font-size:15px;line-height:1.45;margin-bottom:10px;}
+  .options{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;}
+  .opt-btn{background:white;border:3px solid var(--blue);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:bold;cursor:pointer;text-align:left;transition:all .15s;color:var(--ink);}
+  .opt-btn:hover:not(:disabled){transform:translateY(-2px);}
+  .opt-btn.correct{background:#d4f7e8;border-color:var(--teal);color:#048848;}
+  .opt-btn.wrong{background:#ffe3ea;border-color:var(--red);color:#c0245a;}
+  .opt-btn:disabled{cursor:not-allowed;opacity:.9;}
+  .explain{margin-top:10px;font-size:14px;background:#f0e6ff;padding:10px 14px;border-radius:12px;display:none;line-height:1.45;}
+  details.think{background:white;border-radius:12px;border-left:5px solid var(--orange);padding:12px 14px;font-size:15px;}
+  details.think summary{cursor:pointer;font-weight:bold;}
+  details.think p{margin-top:8px;line-height:1.5;}
+
+  /* task 1: survey */
+  .rawlist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .raw{border:2px solid #cbd5e1;background:white;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:bold;cursor:pointer;color:var(--ink);transition:all .15s;}
+  .raw:hover{border-color:var(--pink);}
+  .raw.counted{background:#eef1f6;color:#9aa4b5;text-decoration:line-through;border-color:#e2e6ee;}
+  table.ft{border-collapse:collapse;width:100%;max-width:560px;background:white;border-radius:12px;overflow:hidden;font-size:15px;}
+  table.ft th,table.ft td{border:2px solid #e3e8f0;padding:8px 10px;text-align:left;vertical-align:middle;}
+  table.ft thead th{background:var(--purple);color:white;}
+  table.ft td.tc{min-width:170px;height:44px;}
+  .tbl-wrap{overflow-x:auto;width:100%;display:flex;justify-content:center;}
+
+  /* pictographs */
+  table.picto{border-collapse:collapse;background:white;font-size:15px;}
+  table.picto th{text-align:left;padding:8px 12px;border:2px solid #e3e8f0;white-space:nowrap;}
+  table.picto td{padding:6px 10px;border:2px solid #e3e8f0;min-width:200px;}
+  .pi{display:inline-block;width:1.3em;font-size:26px;line-height:1.2;overflow:hidden;vertical-align:middle;white-space:nowrap;}
+  .pi.half{width:.65em;}
+  .pi.half span{display:inline-block;width:1.3em;}
+  .picto-key{font-weight:bold;background:#fff2e6;border:2px dashed var(--orange);border-radius:10px;padding:6px 12px;}
+  .picto-ctrl{display:flex;gap:6px;white-space:nowrap;}
+  .picto td.ok{background:#d4f7e8;} .picto td.no{background:#ffe3ea;}
+
+  /* bar drawer */
+  .drawer svg{touch-action:none;}
+  .drawer .colhit{cursor:ns-resize;}
+  .bar-ctrls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;width:100%;max-width:560px;padding-left:12%;}
+  .bar-ctrls div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:bold;}
+  .bar-ctrls .pm{display:flex;gap:4px;}
+  input.title-in{width:100%;max-width:420px;padding:8px 10px;border:2px solid var(--purple);border-radius:10px;font-size:15px;}
+
+  /* detective */
+  .checkset{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+  .checkset label{background:white;border-radius:10px;border:2px solid #e3e8f0;padding:8px 12px;display:flex;gap:10px;align-items:center;cursor:pointer;font-size:15px;}
+  .checkset input{width:18px;height:18px;accent-color:var(--purple);}
+  .checkset label.ok{border-color:var(--teal);background:#d4f7e8;}
+  .checkset label.no{border-color:var(--red);background:#ffe3ea;}
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;align-items:start;}
+
+  /* word box */
+  .wordbox{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:white;border:3px dashed var(--purple);border-radius:14px;padding:12px;}
+  .wordbox span{background:#f3ebff;border-radius:999px;padding:4px 12px;font-weight:bold;font-size:14px;color:var(--purple);}
+
+  /* builder */
+  .builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:start;}
+  .brow{display:flex;gap:8px;margin-bottom:8px;}
+  .brow input{padding:7px 9px;border:2px solid var(--blue);border-radius:10px;font-size:14px;min-width:0;}
+  .brow input.lab{flex:1;} .brow input.num{width:70px;}
+  input.btitle{width:100%;padding:7px 9px;border:2px solid var(--purple);border-radius:10px;font-size:14px;margin-bottom:10px;}
+
+  .finale{text-align:center;font-size:20px;font-weight:bold;}
+  .confetti-row{font-size:32px;letter-spacing:6px;margin:10px 0;}
+  @media (max-width:700px){ .builder{grid-template-columns:minmax(0,1fr);} .bar-ctrls{padding-left:10%;} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important;} }
+
+  /* squares & cubes additions */
+  .explain-box{background:white;border-radius:14px;border:2px solid #e6dcf5;padding:12px 16px;font-size:15px;line-height:1.55;margin-top:12px;}
+  .explain-box h3{font-size:17px;color:var(--purple);margin-bottom:4px;}
+  .explain-box .ex{font-family:'Courier New',monospace;background:#f6f2fd;border-radius:8px;padding:6px 10px;margin-top:6px;display:inline-block;font-weight:bold;}
+  .slider-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;font-weight:bold;}
+  .slider-row input[type=range]{width:220px;accent-color:var(--purple);}
+  .big-eq{font-size:clamp(20px,3.4vw,28px);font-weight:bold;color:var(--ink);text-align:center;}
+  .big-eq b{color:var(--pink);}
+  sup{font-size:.7em;}
+  table.pt{border-collapse:collapse;background:white;font-size:15px;}
+  table.pt th,table.pt td{border:2px solid #e3e8f0;padding:6px 10px;text-align:center;}
+  table.pt thead th{background:var(--purple);color:white;}
+  table.pt input.ans{width:80px;text-align:center;}
+  .tbl-cols{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+  .grid100{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;width:100%;max-width:440px;}
+  .grid100 button{aspect-ratio:1;border:2px solid #dbe2ee;background:white;border-radius:8px;font-weight:bold;font-size:clamp(11px,2.4vw,15px);cursor:pointer;color:var(--ink);padding:0;}
+  .grid100 button.on{background:var(--yellow);border-color:#e0a800;}
+  .grid100 button.bad{background:#ffe3ea;border-color:var(--red);}
+  .digits{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:6px;font-size:14px;text-align:center;}
+  .digits div{background:#f6f2fd;border-radius:6px;padding:4px 0;}
+  .digits div b{display:block;color:var(--pink);}
+  .pyramid{font-family:'Courier New',monospace;font-weight:bold;text-align:center;line-height:1.9;font-size:15px;}
+  .story{background:#fff8e1;border:3px dashed var(--orange);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.55;}
+  .mcq .opt-btn.wrong{animation:shake .3s;}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+</head>
+<body>
+
+<div class="nav-top nav-back">
+  <a href="index.html" style="text-decoration:none;"><button class="icon-btn" title="Back to Squares & Cubes">⬅️</button></a>
+</div>
+<div class="nav-top nav-home">
+  <a href="../../../index.html" style="text-decoration:none;"><button class="icon-btn" title="Go to Home">🏠</button></a>
+</div>
+
+<div class="container">
+  <header>
+    <div class="emoji-row">🟩 🧊 ✨</div>
+    <h1><span class="highlight">Squares &amp; Cubes</span></h1>
+    <p class="subtitle">Build numbers out of tiles and blocks, and discover their secrets!</p>
+  </header>
+
+  <div class="guide">
+    <div class="mascot-frame">🧱</div>
+    <p>Hi Shreshta! Some numbers can be built into perfect shapes. Lay tiles in a square and you get a <b>square number</b>.
+      Stack blocks into a cube and you get a <b>cube number</b>. These two families hide some amazing patterns, and later they
+      become the "powers" used all through algebra.</p>
+  </div>
+
+  <div class="topbar">
+    <div class="prog-wrap">
+      <span class="prog-label" id="prog-label">Correct answers: 0 / 0</span>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+    </div>
+    <a class="pdf-btn" href="Squares_and_Cubes_Worksheet.pdf" target="_blank" rel="noopener">🖨️ Printable worksheet (PDF)</a>
+  </div>
+
+  <!-- 1 -->
+  <section class="section" id="s1">
+    <h2>🟩 Part 1: Meet the Square Numbers <span class="level">Level 2</span></h2>
+    <p class="lead">Lay out tiles in rows and columns, with the same number in each. If you can make a perfect square, the total number
+      of tiles is a <b>square number</b>. Move the slider to build bigger squares.</p>
+    <div class="stage">
+      <div class="slider-row"><label for="sq-n">Side length:</label><input type="range" id="sq-n" min="1" max="12" value="4"><span id="sq-n-lbl">4</span></div>
+      <div id="sq-tiles"></div>
+      <div class="big-eq" id="sq-eq"></div>
+    </div>
+    <div class="explain-box">
+      <h3>How to write it</h3>
+      We write 4 × 4 as <b>4<sup>2</sup></b> and say "4 squared". The small 2 is called the <b>power</b> (or exponent).
+      It tells you how many 4s to multiply together.
+      <div class="ex">4² = 4 × 4 = 16</div>
+    </div>
+    <div class="info-box orange">⚠️ <b>The most common mistake:</b> 4² is <b>not</b> 4 × 2. It is 4 × 4. The small 2 counts how many 4s there are, it is not a number to multiply by.</div>
+    <div class="qlist">
+      <div class="mcq" data-item="s1-mean" data-correct="1">
+        <p class="qt"><span class="qn">a)</span>What does 7² mean?</p>
+        <div class="options">
+          <button class="opt-btn" type="button">7 × 2</button><button class="opt-btn" type="button">7 × 7</button>
+          <button class="opt-btn" type="button">7 + 7</button><button class="opt-btn" type="button">2 × 2 × 2 × 2 × 2 × 2 × 2</button>
+        </div>
+        <div class="explain">Yes! The 2 says "two sevens multiplied together", so 7² = 7 × 7.</div>
+      </div>
+      <p style="font-size:15px;margin-top:6px;"><span class="qn" style="font-weight:bold;color:var(--purple)">b)</span> Complete the table of squares. Use the tile builder to check if you need to.</p>
+      <div class="tbl-cols" id="sq-table"></div>
+    </div>
+    <div class="btnrow"><button class="action" data-check="s1" type="button">✅ Check Part 1</button></div>
+    <div class="msg-box" id="msg-s1"></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="section" id="s2">
+    <h2>🔍 Part 2: Square Hunt <span class="level">Level 2</span></h2>
+    <p class="lead">A number that is the square of a whole number is called a <b>perfect square</b>. Click every perfect square in the
+      grid from 1 to 100. Click again to un-pick.</p>
+    <div class="stage"><div class="grid100" id="grid100"></div></div>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">a)</span>How many perfect squares are there from 1 to 100?</span><input class="ans" data-item="s2-count" data-ans="10" inputmode="numeric" aria-label="How many perfect squares"></div>
+    </div>
+    <div class="btnrow"><button class="action" data-check="s2" type="button">✅ Check Part 2</button></div>
+    <div class="msg-box" id="msg-s2"></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="section" id="s3">
+    <h2>✨ Part 3: Secrets of Square Numbers <span class="level">Level 2</span> <span class="level l3">Level 3</span></h2>
+    <p class="lead">Square numbers follow some beautiful rules. Read each secret, then use it.</p>
+
+    <div class="explain-box">
+      <h3>Secret 1: Squares are made of odd numbers</h3>
+      Look at the colours in the tile square in Part 1. Each new L-shaped layer adds the next odd number of tiles: 1, then 3, then 5, then 7…
+      So adding odd numbers, starting from 1, always makes a square.
+      <div class="ex">1 + 3 + 5 + 7 = 16 = 4²  (four odd numbers make 4²)</div>
+    </div>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">a)</span>1 + 3 + 5 + 7 + … + 19 = ? <i>(Hint: how many odd numbers is that?)</i></span><input class="ans" data-item="s3-odd10" data-ans="100" inputmode="numeric" aria-label="Sum of odd numbers to 19"></div>
+      <div class="q"><span class="qt"><span class="qn">b)</span>What is the sum of the first 15 odd numbers? <span class="level l3">Level 3</span></span><input class="ans" data-item="s3-odd15" data-ans="225" inputmode="numeric" aria-label="Sum of first 15 odd numbers"></div>
+    </div>
+
+    <div class="explain-box">
+      <h3>Secret 2: Jumping to the next square</h3>
+      To get from one square to the next, add the two numbers you are squaring.
+      <div class="ex">20² = 400, so 21² = 400 + 20 + 21 = 441</div>
+    </div>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">c)</span>30² = 900. Use the secret to find 31².</span><input class="ans" data-item="s3-jump" data-ans="961" inputmode="numeric" aria-label="31 squared"></div>
+    </div>
+
+    <div class="explain-box">
+      <h3>Secret 3: The "ends in 5" trick</h3>
+      To square a number ending in 5: multiply the front part by the next number up, then write 25 at the end.
+      <div class="ex">25²: 2 × 3 = 6, then write 25 → 625</div>
+    </div>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">d)</span>45² =</span><input class="ans" data-item="s3-45" data-ans="2025" inputmode="numeric" aria-label="45 squared"></div>
+      <div class="q"><span class="qt"><span class="qn">e)</span>65² =</span><input class="ans" data-item="s3-65" data-ans="4225" inputmode="numeric" aria-label="65 squared"></div>
+    </div>
+
+    <div class="explain-box">
+      <h3>Secret 4: Squares can only end in certain digits</h3>
+      The last digit of a square depends only on the last digit of the number you square. Here is every case:
+      <div class="digits" id="sq-digits"></div>
+      So a perfect square can only end in 0, 1, 4, 5, 6 or 9. It can <b>never</b> end in 2, 3, 7 or 8.
+    </div>
+    <div class="qlist">
+      <div class="mcq" data-item="s3-could" data-correct="2">
+        <p class="qt"><span class="qn">f)</span>Only one of these numbers is a perfect square. Without calculating, which one could it be? <span class="level l3">Level 3</span></p>
+        <div class="options">
+          <button class="opt-btn" type="button">2,457</button><button class="opt-btn" type="button">3,248</button>
+          <button class="opt-btn" type="button">1,369</button><button class="opt-btn" type="button">7,923</button>
+        </div>
+        <div class="explain">Right! The others end in 7, 8 and 3, which no square can end in. (1,369 = 37².)</div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="action" data-check="s3" type="button">✅ Check Part 3</button></div>
+    <div class="msg-box" id="msg-s3"></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="section" id="s4">
+    <h2>↩️ Part 4: Square Roots <span class="level">Level 2</span> <span class="level l3">Level 3</span></h2>
+    <p class="lead">Squaring has an "undo" button. The <b>square root</b> of a number asks: <i>what number, multiplied by itself, gives this?</i>
+      If you know the area of a square, the square root tells you its side.</p>
+    <div class="explain-box">
+      <h3>The symbol √</h3>
+      <div class="ex">√64 = 8, because 8² = 64</div><br>
+      <b>Estimating:</b> 30 is not a perfect square, but 25 &lt; 30 &lt; 36. So √30 is between √25 and √36, which means it is between 5 and 6.
+    </div>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">a)</span>√81 =</span><input class="ans" data-item="s4-81" data-ans="9" inputmode="numeric" aria-label="Square root of 81"></div>
+      <div class="q"><span class="qt"><span class="qn">b)</span>√169 =</span><input class="ans" data-item="s4-169" data-ans="13" inputmode="numeric" aria-label="Square root of 169"></div>
+      <div class="q"><span class="qt"><span class="qn">c)</span>√225 =</span><input class="ans" data-item="s4-225" data-ans="15" inputmode="numeric" aria-label="Square root of 225"></div>
+      <div class="q"><span class="qt"><span class="qn">d)</span>√400 =</span><input class="ans" data-item="s4-400" data-ans="20" inputmode="numeric" aria-label="Square root of 400"></div>
+      <div class="q"><span class="qt"><span class="qn">e)</span>A square garden has an area of 196 m². How long is each side?</span><span><input class="ans" data-item="s4-side" data-ans="14" inputmode="numeric" aria-label="Side of the garden"> <span class="unit">m</span></span></div>
+      <div class="q"><span class="qt"><span class="qn">f)</span>How much fencing goes all the way around that garden?</span><span><input class="ans" data-item="s4-perim" data-ans="56" inputmode="numeric" aria-label="Fencing needed"> <span class="unit">m</span></span></div>
+      <div class="mcq" data-item="s4-est" data-correct="1">
+        <p class="qt"><span class="qn">g)</span>√90 lies between which two whole numbers? <span class="level l3">Level 3</span></p>
+        <div class="options">
+          <button class="opt-btn" type="button">8 and 9</button><button class="opt-btn" type="button">9 and 10</button>
+          <button class="opt-btn" type="button">10 and 11</button><button class="opt-btn" type="button">44 and 46</button>
+        </div>
+        <div class="explain">Exactly: 81 &lt; 90 &lt; 100, so √90 is between 9 and 10 (about 9.5).</div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="action" data-check="s4" type="button">✅ Check Part 4</button></div>
+    <div class="msg-box" id="msg-s4"></div>
+  </section>
+
+  <!-- 5 -->
+  <section class="section" id="s5">
+    <h2>🧊 Part 5: Meet the Cube Numbers <span class="level">Level 2</span></h2>
+    <p class="lead">Now go into 3D. Stack small blocks into a big cube with the same number along every edge. The total number of blocks
+      is a <b>cube number</b>. Move the slider.</p>
+    <div class="stage">
+      <div class="slider-row"><label for="cu-n">Edge length:</label><input type="range" id="cu-n" min="1" max="6" value="3"><span id="cu-n-lbl">3</span></div>
+      <div id="cu-svg"></div>
+      <div class="big-eq" id="cu-eq"></div>
+    </div>
+    <div class="explain-box">
+      <h3>How to write it</h3>
+      We write 3 × 3 × 3 as <b>3<sup>3</sup></b> and say "3 cubed". The small 3 says "multiply three 3s together".
+      Think of it as one layer of 3 × 3 = 9 blocks, stacked 3 layers high.
+      <div class="ex">3³ = 3 × 3 × 3 = 27</div>
+    </div>
+    <div class="qlist">
+      <div class="mcq" data-item="s5-mean" data-correct="2">
+        <p class="qt"><span class="qn">a)</span>Which is the same as 4³?</p>
+        <div class="options">
+          <button class="opt-btn" type="button">4 × 3</button><button class="opt-btn" type="button">4 + 4 + 4</button>
+          <button class="opt-btn" type="button">4 × 4 × 4</button><button class="opt-btn" type="button">3 × 3 × 3 × 3</button>
+        </div>
+        <div class="explain">Yes! Three 4s multiplied together: 4 × 4 × 4.</div>
+      </div>
+      <p style="font-size:15px;margin-top:6px;"><span class="qn" style="font-weight:bold;color:var(--purple)">b)</span> Complete the table of cubes.</p>
+      <div class="tbl-cols" id="cu-table"></div>
+    </div>
+    <div class="btnrow"><button class="action" data-check="s5" type="button">✅ Check Part 5</button></div>
+    <div class="msg-box" id="msg-s5"></div>
+  </section>
+
+  <!-- 6 -->
+  <section class="section" id="s6">
+    <h2>✨ Part 6: Secrets of Cube Numbers <span class="level l3">Level 3</span></h2>
+    <div class="explain-box">
+      <h3>Secret 1: The odd-number pyramid</h3>
+      Write the odd numbers in rows that get one longer each time, and add each row:
+      <div class="pyramid">1 = 1<br>3 + 5 = 8<br>7 + 9 + 11 = 27<br>13 + 15 + 17 + 19 = 64</div>
+      Each row adds up to a cube!
+    </div>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">a)</span>Write the next row in your head. What does it add up to?</span><input class="ans" data-item="s6-row5" data-ans="125" inputmode="numeric" aria-label="Sum of the fifth row"></div>
+      <div class="q"><span class="qt"><span class="qn">b)</span>1 is both a square and a cube. What is the next number that is <b>both</b> a perfect square and a perfect cube?</span><input class="ans" data-item="s6-both" data-ans="64" inputmode="numeric" aria-label="Both a square and a cube"></div>
+    </div>
+    <div class="explain-box">
+      <h3>Secret 2: The cube-root detective trick</h3>
+      Unlike squares, cubes can end in any digit, and each last digit points to exactly one possibility:
+      <div class="digits" id="cu-digits"></div>
+      This lets you find the cube root of a 4-digit perfect cube in your head:
+      <div class="ex">∛2197 → ends in 7, so the root ends in 3.<br>Cover the last three digits: 2 is left. 1³ = 1 ≤ 2 &lt; 8 = 2³, so the tens digit is 1.<br>Answer: 13</div>
+    </div>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">c)</span>∛1728 =</span><input class="ans" data-item="s6-1728" data-ans="12" inputmode="numeric" aria-label="Cube root of 1728"></div>
+      <div class="q"><span class="qt"><span class="qn">d)</span>∛3375 =</span><input class="ans" data-item="s6-3375" data-ans="15" inputmode="numeric" aria-label="Cube root of 3375"></div>
+      <div class="q"><span class="qt"><span class="qn">e)</span>∛6859 =</span><input class="ans" data-item="s6-6859" data-ans="19" inputmode="numeric" aria-label="Cube root of 6859"></div>
+    </div>
+    <div class="btnrow"><button class="action" data-check="s6" type="button">✅ Check Part 6</button></div>
+    <div class="msg-box" id="msg-s6"></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="section" id="s7">
+    <h2>↩️ Part 7: Cube Roots <span class="level">Level 2</span></h2>
+    <p class="lead">The <b>cube root</b> undoes cubing. It asks: <i>what number, used three times in a multiplication, gives this?</i>
+      If you know how many blocks are in a cube, the cube root tells you the length of its edge.</p>
+    <div class="explain-box"><div class="ex">∛8 = 2, because 2 × 2 × 2 = 8</div></div>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">a)</span>∛27 =</span><input class="ans" data-item="s7-27" data-ans="3" inputmode="numeric" aria-label="Cube root of 27"></div>
+      <div class="q"><span class="qt"><span class="qn">b)</span>∛125 =</span><input class="ans" data-item="s7-125" data-ans="5" inputmode="numeric" aria-label="Cube root of 125"></div>
+      <div class="q"><span class="qt"><span class="qn">c)</span>∛1000 =</span><input class="ans" data-item="s7-1000" data-ans="10" inputmode="numeric" aria-label="Cube root of 1000"></div>
+      <div class="q"><span class="qt"><span class="qn">d)</span>A cube-shaped box is packed with exactly 343 small blocks. How many blocks long is each edge?</span><input class="ans" data-item="s7-box" data-ans="7" inputmode="numeric" aria-label="Edge of the box"></div>
+    </div>
+    <div class="btnrow"><button class="action" data-check="s7" type="button">✅ Check Part 7</button></div>
+    <div class="msg-box" id="msg-s7"></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="section" id="s8">
+    <h2>🏆 Part 8: Challenge Zone <span class="level l3">Level 3</span></h2>
+    <div class="story">
+      <b>🚕 The Taxi-Cab Number.</b> About a hundred years ago, the English mathematician G. H. Hardy visited his friend, the great
+      Indian mathematician <b>Srinivasa Ramanujan</b>, who was ill in hospital. Hardy said the number on his taxi seemed rather dull.
+      Ramanujan replied at once: <i>"No! It is a very interesting number. It is the smallest number that can be written as the sum of two cubes in two different ways."</i>
+      Find Hardy's taxi number yourself:
+    </div>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">a)</span>9³ + 10³ =</span><input class="ans" data-item="s8-t1" data-ans="1729" inputmode="numeric" aria-label="9 cubed plus 10 cubed"></div>
+      <div class="q"><span class="qt"><span class="qn">b)</span>12³ + 1³ =</span><input class="ans" data-item="s8-t2" data-ans="1729" inputmode="numeric" aria-label="12 cubed plus 1 cubed"></div>
+    </div>
+
+    <h3 style="color:var(--purple);margin:20px 0 8px;">🎨 The painted cube</h3>
+    <div class="two-col">
+      <div class="stage" id="paint-cube"></div>
+      <div>
+        <p style="font-size:15px;line-height:1.5;">A big 3 × 3 × 3 cube is built from 27 small blocks. All six outside faces are painted red. Then the cube is taken apart.
+          How many small blocks have…</p>
+        <div class="qlist" style="margin-top:8px;">
+          <div class="q"><span class="qt">exactly 3 red faces?</span><input class="ans" data-item="s8-p3" data-ans="8" inputmode="numeric" aria-label="3 red faces"></div>
+          <div class="q"><span class="qt">exactly 2 red faces?</span><input class="ans" data-item="s8-p2" data-ans="12" inputmode="numeric" aria-label="2 red faces"></div>
+          <div class="q"><span class="qt">exactly 1 red face?</span><input class="ans" data-item="s8-p1" data-ans="6" inputmode="numeric" aria-label="1 red face"></div>
+          <div class="q"><span class="qt">no red faces at all?</span><input class="ans" data-item="s8-p0" data-ans="1" inputmode="numeric" aria-label="No red faces"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="color:var(--purple);margin:20px 0 8px;">🌾 The square field</h3>
+    <div class="qlist" style="margin-top:0;">
+      <div class="q"><span class="qt">A square field has an area of 625 m². How long is each side?</span><span><input class="ans" data-item="s8-fside" data-ans="25" inputmode="numeric" aria-label="Side of the field"> <span class="unit">m</span></span></div>
+      <div class="q"><span class="qt">Fencing costs ₹20 per metre. How much does it cost to fence the whole field?</span><span><span class="unit">₹</span> <input class="ans" data-item="s8-fcost" data-ans="2000" inputmode="numeric" aria-label="Cost of fencing"></span></div>
+      <div class="mcq" data-item="s8-cmp" data-correct="1">
+        <p class="qt">Which is bigger: 2³ or 3²?</p>
+        <div class="options">
+          <button class="opt-btn" type="button">2³</button><button class="opt-btn" type="button">3²</button><button class="opt-btn" type="button">They are equal</button>
+        </div>
+        <div class="explain">Correct: 2³ = 8 and 3² = 9. Swapping the numbers changes the answer!</div>
+      </div>
+    </div>
+    <div class="btnrow"><button class="action" data-check="s8" type="button">✅ Check Part 8</button></div>
+    <div class="msg-box" id="msg-s8"></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="section" id="s9">
+    <h2>🧩 Part 9: Who Am I? <span class="level">Level 2</span></h2>
+    <p class="lead">Solve each riddle.</p>
+    <div class="qlist">
+      <div class="q"><span class="qt"><span class="qn">1.</span>I am a perfect square between 80 and 90.</span><input class="ans" data-item="s9-r1" data-ans="81" inputmode="numeric" aria-label="Riddle 1"></div>
+      <div class="q"><span class="qt"><span class="qn">2.</span>I am a perfect cube between 100 and 200.</span><input class="ans" data-item="s9-r2" data-ans="125" inputmode="numeric" aria-label="Riddle 2"></div>
+      <div class="q"><span class="qt"><span class="qn">3.</span>Square me, add 1, and you get 50.</span><input class="ans" data-item="s9-r3" data-ans="7" inputmode="numeric" aria-label="Riddle 3"></div>
+      <div class="q"><span class="qt"><span class="qn">4.</span>Cube me and you get 512.</span><input class="ans" data-item="s9-r4" data-ans="8" inputmode="numeric" aria-label="Riddle 4"></div>
+    </div>
+    <div class="btnrow"><button class="action" data-check="s9" type="button">✅ Check Part 9</button></div>
+    <div class="msg-box" id="msg-s9"></div>
+  </section>
+
+  <div class="info-box">📌 <b>Recap:</b> n² = n × n (a square of tiles). n³ = n × n × n (a cube of blocks). Square roots (√) and cube roots (∛)
+    undo them. Squares are sums of odd numbers and only end in 0, 1, 4, 5, 6 or 9. Cubes can end in any digit, and the last digit
+    gives away the last digit of the cube root.</div>
+
+  <section class="section" id="finale" hidden>
+    <div class="finale"><div class="confetti-row">🎉 🏅 🎉</div>Every answer correct! You're a Squares &amp; Cubes champion! 🌟</div>
+  </section>
+</div>
+
+<script>
+/* ---------- shared drawing helpers (inlined into the web page and the printable) ---------- */
+const COL={pink:'#ff6ec7',purple:'#a06cd5',blue:'#4cc9f0',teal:'#06d6a0',yellow:'#ffd166',orange:'#ff9e45',red:'#ef476f',ink:'#1d2b53'};
+
+/* n x n tile square; each L-shaped layer (an odd number of tiles) gets its own colour */
+function tileSquare(n,opt){
+  opt=opt||{};
+  const s=opt.cell||Math.min(26,Math.floor(260/n)), pad=6, W=n*s+pad*2;
+  const pal=[COL.pink,COL.blue,COL.yellow,COL.teal,COL.orange,COL.purple];
+  let out=`<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" xmlns="http://www.w3.org/2000/svg" class="tiles" role="img" aria-label="${n} by ${n} square of tiles">`;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+    const layer=Math.max(r,c), fill=opt.plain?COL.teal:pal[layer%pal.length];
+    out+=`<rect x="${pad+c*s}" y="${pad+r*s}" width="${s}" height="${s}" fill="${fill}" stroke="#ffffff" stroke-width="1.5"/>`;
+  }
+  return out+'</svg>';
+}
+
+/* Isometric n x n x n cube built from small blocks (three visible faces with grid lines) */
+function isoCube(n,opt){
+  opt=opt||{};
+  const E=opt.edge||150, c=0.8660254, pad=8;
+  const W=2*E*c+pad*2, H=2*E+pad*2, Fx=pad+E*c, Fy=pad+E;
+  const top=opt.top||'#ffe7a3', left=opt.left||'#4cc9f0', right=opt.right||'#06d6a0';
+  const P=(x,y)=>`${(Fx+x).toFixed(2)},${(Fy+y).toFixed(2)}`;
+  const faces=[
+    {a:[E*c,-E/2],b:[-E*c,-E/2],fill:top},
+    {a:[-E*c,-E/2],b:[0,E],fill:left},
+    {a:[E*c,-E/2],b:[0,E],fill:right}
+  ];
+  let s=`<svg viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}" width="${W.toFixed(0)}" height="${H.toFixed(0)}" xmlns="http://www.w3.org/2000/svg" class="isocube" role="img" aria-label="${n} by ${n} by ${n} cube of blocks">`;
+  faces.forEach(f=>{
+    const [ax,ay]=f.a,[bx,by]=f.b;
+    s+=`<polygon points="${P(0,0)} ${P(ax,ay)} ${P(ax+bx,ay+by)} ${P(bx,by)}" fill="${f.fill}" stroke="${COL.ink}" stroke-width="2" stroke-linejoin="round"/>`;
+    for(let i=1;i<n;i++){
+      const t=i/n;
+      s+=`<line x1="${(Fx+ax*t).toFixed(2)}" y1="${(Fy+ay*t).toFixed(2)}" x2="${(Fx+ax*t+bx).toFixed(2)}" y2="${(Fy+ay*t+by).toFixed(2)}" stroke="${COL.ink}" stroke-width="1" opacity=".55"/>`;
+      s+=`<line x1="${(Fx+bx*t).toFixed(2)}" y1="${(Fy+by*t).toFixed(2)}" x2="${(Fx+bx*t+ax).toFixed(2)}" y2="${(Fy+by*t+ay).toFixed(2)}" stroke="${COL.ink}" stroke-width="1" opacity=".55"/>`;
+    }
+  });
+  return s+'</svg>';
+}
+
+/* ---------- content data (single source of truth for both versions) ---------- */
+const SQ_GIVEN=[1,2,3];                 // squares shown as examples in the table
+const SQ_ASK=[4,5,6,7,8,9,10,11,12,13,14,15];
+const CUBE_GIVEN=[1,2];
+const CUBE_ASK=[3,4,5,6,7,8,9,10];
+const LAST_DIGIT_CUBE=[[0,0],[1,1],[2,8],[3,7],[4,4],[5,5],[6,6],[7,3],[8,2],[9,9]];
+
+
+/* ---------- grading (answers are never shown; only right / not yet) ---------- */
+const state={};
+function allItems(){return [...document.querySelectorAll('[data-item]')].map(e=>e.dataset.item);}
+function updateProgress(){
+  const items=allItems(), ok=items.filter(i=>state[i]).length;
+  document.getElementById('prog-label').textContent=`Correct answers: ${ok} / ${items.length}`;
+  document.getElementById('prog-fill').style.width=(ok/items.length*100)+'%';
+  document.getElementById('finale').hidden=ok!==items.length;
+}
+function norm(s){return String(s).toLowerCase().replace(/[₹,\s]/g,'');}
+function checkInputs(sec){
+  const inputs=[...document.querySelectorAll(`#${sec} .ans[data-item]`)];let ok=0;
+  inputs.forEach(inp=>{const r=!!inp.value.trim()&&inp.dataset.ans.split('|').some(a=>norm(a)===norm(inp.value));
+    inp.classList.toggle('ok',r);inp.classList.toggle('no',!r);state[inp.dataset.item]=r;if(r)ok++;});
+  return {ok,total:inputs.length};
+}
+function mcqStatus(sec){const m=[...document.querySelectorAll(`#${sec} .mcq`)];return {ok:m.filter(x=>state[x.dataset.item]).length,total:m.length};}
+function setMsg(sec,ok,total){
+  const box=document.getElementById('msg-'+sec);
+  box.className='msg-box '+(ok===total?'good':'bad');
+  box.textContent=ok===total?`🎉 All ${total} correct!`:`${ok} of ${total} correct. Have another go at the red ones. 💪`;
+}
+/* MCQs: a wrong pick turns red and can be tried again; the explanation only appears once she gets it right */
+document.querySelectorAll('.mcq').forEach(m=>{
+  const btns=[...m.querySelectorAll('.opt-btn')],correct=+m.dataset.correct;
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{
+    if(i===correct){btns.forEach(x=>x.disabled=true);b.classList.add('correct');state[m.dataset.item]=true;m.querySelector('.explain').style.display='block';}
+    else{b.classList.add('wrong');b.disabled=true;}
+    updateProgress();
+  }));
+});
+
+/* ---------- Part 1: tile builder + table ---------- */
+const sqN=document.getElementById('sq-n');
+function drawSq(){const n=+sqN.value;document.getElementById('sq-n-lbl').textContent=n;
+  document.getElementById('sq-tiles').innerHTML=tileSquare(n);
+  document.getElementById('sq-eq').innerHTML=`${n}<sup>2</sup> = ${n} × ${n} = <b>${n*n}</b> tiles`;}
+sqN.addEventListener('input',drawSq);drawSq();
+function tableHTML(given,ask,pow,prefix){
+  const rows=[...given.map(n=>[n,true]),...ask.map(n=>[n,false])];
+  const half=Math.ceil(rows.length/2), cols=[rows.slice(0,half),rows.slice(half)];
+  return cols.map(col=>`<table class="pt"><thead><tr><th>n</th><th>n<sup>${pow}</sup></th></tr></thead><tbody>${col.map(([n,g])=>
+    `<tr><td>${n}</td><td>${g?Math.pow(n,pow):`<input class="ans" data-item="${prefix}${n}" data-ans="${Math.pow(n,pow)}" inputmode="numeric" aria-label="${n} to the power ${pow}">`}</td></tr>`).join('')}</tbody></table>`).join('');
+}
+document.getElementById('sq-table').innerHTML=tableHTML(SQ_GIVEN,SQ_ASK,2,'s1-sq');
+
+/* ---------- Part 2: square hunt ---------- */
+const picked=new Set(), SQUARES=new Set([1,4,9,16,25,36,49,64,81,100]);
+const g100=document.getElementById('grid100');
+for(let i=1;i<=100;i++){const b=document.createElement('button');b.type='button';b.textContent=i;b.dataset.n=i;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{picked.has(i)?picked.delete(i):picked.add(i);b.classList.toggle('on',picked.has(i));b.classList.remove('bad');b.setAttribute('aria-pressed',picked.has(i));});g100.appendChild(b);}
+g100.dataset.item='s2-grid';
+
+/* ---------- Part 3 & 6 digit tables ---------- */
+document.getElementById('sq-digits').innerHTML=[0,1,2,3,4,5,6,7,8,9].map(d=>`<div>ends in ${d}<b>²→${(d*d)%10}</b></div>`).join('');
+document.getElementById('cu-digits').innerHTML=LAST_DIGIT_CUBE.map(([d,c])=>`<div>ends in ${d}<b>³→${c}</b></div>`).join('');
+
+/* ---------- Part 5: block builder + table ---------- */
+const cuN=document.getElementById('cu-n');
+function drawCu(){const n=+cuN.value;document.getElementById('cu-n-lbl').textContent=n;
+  document.getElementById('cu-svg').innerHTML=isoCube(n,{edge:130});
+  document.getElementById('cu-eq').innerHTML=`${n}<sup>3</sup> = ${n} × ${n} × ${n} = <b>${n*n*n}</b> blocks`;}
+cuN.addEventListener('input',drawCu);drawCu();
+document.getElementById('cu-table').innerHTML=tableHTML(CUBE_GIVEN,CUBE_ASK,3,'s5-cu');
+
+/* ---------- Part 8: painted cube ---------- */
+document.getElementById('paint-cube').innerHTML=isoCube(3,{edge:120,top:'#ff8fa8',left:'#ef476f',right:'#d63a5e'});
+
+/* ---------- checks ---------- */
+const checkers={
+  s2(){let bad=0;g100.querySelectorAll('button').forEach(b=>{const n=+b.dataset.n;const wrong=picked.has(n)&&!SQUARES.has(n);b.classList.toggle('bad',wrong);if(wrong)bad++;});
+    const found=[...picked].filter(n=>SQUARES.has(n)).length, gridOK=found===SQUARES.size&&bad===0;state['s2-grid']=gridOK;
+    const r=checkInputs('s2');const box=document.getElementById('msg-s2');
+    if(gridOK&&r.ok===r.total){box.className='msg-box good';box.textContent='🎉 You found every perfect square, and your count is right!';}
+    else{box.className='msg-box bad';box.textContent=gridOK?'All the squares are found! Now check your count.':bad?`${bad} of your picks ${bad===1?'is':'are'} not perfect squares (shown in red). Keep hunting!`:'Some perfect squares are still hiding. Keep hunting!';}
+  }
+};
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{
+  const sec=b.dataset.check;
+  if(checkers[sec])checkers[sec]();
+  else{const r=checkInputs(sec),m=mcqStatus(sec);setMsg(sec,r.ok+m.ok,r.total+m.total);}
+  updateProgress();
+}));
+updateProgress();
+</script>
+</body>
+</html>

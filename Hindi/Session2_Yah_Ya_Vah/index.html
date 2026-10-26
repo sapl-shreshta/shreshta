@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>यह या वह? · Hindi Worksheet 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff6ec7;--purple:#a06cd5;--blue:#4cc9f0;--teal:#06d6a0;--yellow:#ffd166;--orange:#ff9e45;--red:#ef476f;--ink:#1d2b53;
+ --hi:'Noto Sans Devanagari','Nirmala UI','Mangal',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Comic Sans MS','Chalkboard SE','Trebuchet MS','Noto Sans Devanagari','Nirmala UI',sans-serif;background:linear-gradient(135deg,#ffe0f0,#e0f7ff,#fff5d6);
+ background-attachment:fixed;color:var(--ink);padding:16px;min-height:100vh;overflow-x:hidden;}
+.hi{font-family:var(--hi);}
+.wrap{max-width:900px;margin:0 auto;}
+.back{display:inline-block;background:var(--purple);color:#fff;text-decoration:none;padding:10px 20px;border-radius:50px;font-weight:bold;box-shadow:0 5px 0 #7b4aaf;margin:0 6px 6px 0;}
+header{text-align:center;margin:18px 0 22px;}
+.big{font-size:clamp(56px,10vw,90px);animation:bounce 2.4s ease-in-out infinite;display:inline-block;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+h1{font-size:clamp(32px,6vw,56px);margin:8px 0 4px;line-height:1.5;background:linear-gradient(90deg,var(--orange),var(--red),var(--purple));
+ -webkit-background-clip:text;background-clip:text;color:transparent;font-family:var(--hi);}
+.sub{font-size:clamp(16px,2.2vw,20px);color:var(--purple);}
+section{background:#fff;border-radius:24px;padding:22px clamp(14px,3vw,30px);margin:22px 0;box-shadow:0 8px 0 rgba(160,108,213,.18);border:3px solid #f1e4ff;}
+h2{font-size:clamp(21px,3.2vw,28px);margin-bottom:6px;color:var(--purple);}
+h2 .hi{font-weight:700;}
+.how{font-size:16px;color:#5a4a80;margin-bottom:14px;line-height:1.6;}
+p,li{line-height:1.7;font-size:17px;}
+
+/* Today's sentence */
+.magic{text-align:center;background:linear-gradient(135deg,#fff5d6,#ffe0f0);border:3px solid var(--yellow);border-radius:20px;padding:18px;}
+.magic .frame{font-family:var(--hi);font-size:clamp(34px,7vw,56px);font-weight:700;line-height:1.5;}
+.magic .frame .gap{display:inline-block;min-width:2.6em;border-bottom:5px dashed var(--red);color:var(--red);}
+.magic .en{font-size:18px;color:#6a5a90;}
+.examples{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px;}
+
+.spk{border:none;background:var(--teal);color:#fff;border-radius:50px;padding:6px 14px;font-size:16px;cursor:pointer;font-family:inherit;box-shadow:0 3px 0 #04a47b;white-space:nowrap;}
+.spk:active{transform:translateY(2px);box-shadow:none;}
+.ex{font-family:var(--hi);font-size:22px;background:#fff;border:2px solid #f6d3b8;border-radius:14px;padding:6px 12px;display:flex;align-items:center;gap:8px;}
+
+/* Part 1 matching */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.col{display:flex;flex-direction:column;gap:10px;}
+.card{border:3px solid #e6d6f5;background:#fcf9ff;border-radius:16px;padding:8px;text-align:center;cursor:pointer;user-select:none;transition:transform .15s;min-height:62px;display:flex;align-items:center;justify-content:center;}
+.card:hover{transform:scale(1.03);}
+.card.pic{font-size:40px;}
+.card.word{font-family:var(--hi);font-size:26px;font-weight:700;}
+.card.sel{border-color:var(--blue);background:#e3f6ff;box-shadow:0 0 0 4px #bfeaff;}
+.card.done{border-color:var(--teal);background:#e0f8ef;cursor:default;opacity:.85;}
+.card.wrong{animation:shake .4s;border-color:var(--red);}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+
+/* Part 2 fill */
+.bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:#fffdf3;border:3px dashed var(--yellow);border-radius:18px;padding:12px;margin-bottom:14px;}
+.chip{font-family:var(--hi);font-weight:700;font-size:24px;border-radius:12px;padding:4px 14px;border:3px solid var(--orange);color:#c25e00;background:#fff0e0;cursor:pointer;user-select:none;}
+.chip.sel{background:var(--orange);color:#fff;}
+.chip.used{opacity:.3;cursor:default;}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;}
+.row{display:flex;align-items:center;gap:10px;background:#fcf9ff;border:2px solid #eadcf8;border-radius:16px;padding:10px 12px;}
+.row .e{font-size:40px;}
+.row .s{font-family:var(--hi);font-size:26px;font-weight:600;flex:1;}
+.blank{display:inline-block;min-width:3.4em;text-align:center;border-bottom:4px dashed var(--purple);color:var(--purple);cursor:pointer;padding:0 4px;}
+.blank.ok{border-color:var(--teal);color:#04694f;border-bottom-style:solid;}
+.blank.no{border-color:var(--red);color:var(--red);}
+
+/* Part 3 riddles */
+.riddle{background:#fff8f0;border:3px solid #f6d3b8;border-radius:18px;padding:14px 16px;margin-bottom:14px;}
+.riddle .q{font-family:var(--hi);font-size:clamp(21px,3.4vw,26px);line-height:1.7;}
+.riddle .q b{color:var(--red);}
+.riddle .tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;}
+.help{border:none;background:#fff;border:2px dashed var(--blue);color:#1f6f99;border-radius:50px;padding:5px 12px;font-size:15px;cursor:pointer;font-family:inherit;}
+.meaning{display:none;background:#eef9ff;border-radius:12px;padding:8px 12px;font-size:16px;color:#245;margin-bottom:8px;}
+.meaning.show{display:block;}
+.opts{display:flex;flex-wrap:wrap;gap:10px;}
+.opt{font-family:var(--hi);font-size:22px;border:3px solid #c77dff;background:#fff;border-radius:14px;padding:6px 14px;cursor:pointer;}
+.opt.ok{background:#e0f8ef;border-color:var(--teal);}
+.opt.no{background:#ffe6ea;border-color:var(--red);text-decoration:line-through;}
+.fb{font-size:17px;margin-top:8px;min-height:1.4em;}
+
+/* Part 4 speaking */
+.speak{text-align:center;}
+.flash{font-size:110px;line-height:1.2;margin:6px 0;}
+.fw{font-size:40px;font-weight:700;color:#c25e00;min-height:1.5em;}
+.ask{font-family:var(--hi);font-size:30px;font-weight:700;color:var(--purple);}
+.ans{font-family:var(--hi);font-size:26px;color:#04694f;min-height:1.6em;visibility:hidden;}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+.btn{border:none;border-radius:50px;padding:10px 20px;font-size:18px;font-weight:bold;cursor:pointer;font-family:inherit;color:#fff;}
+.b-ok{background:var(--teal);box-shadow:0 4px 0 #04a47b;}
+.b-again{background:var(--orange);box-shadow:0 4px 0 #c97520;}
+.b-peek{background:var(--blue);box-shadow:0 4px 0 #2a9cc2;}
+.stars{font-size:30px;min-height:40px;margin-top:10px;letter-spacing:4px;}
+.rule{background:linear-gradient(135deg,#e6f8f5,#eef9ff);border:3px solid var(--teal);border-radius:18px;padding:12px 16px;font-size:16px;line-height:1.6;text-align:left;margin-top:14px;}
+
+/* Part 5 writing */
+.write{display:flex;flex-direction:column;gap:14px;}
+.wl{display:flex;align-items:center;gap:8px;font-family:var(--hi);font-size:26px;}
+.wl input{flex:1;font-family:var(--hi);font-size:24px;border:none;border-bottom:3px solid var(--purple);background:transparent;padding:4px;min-width:0;}
+.wl input:focus{outline:none;background:#fcf9ff;}
+
+.check{display:block;margin:14px auto 0;}
+.score{text-align:center;font-size:20px;font-weight:bold;margin-top:10px;min-height:1.4em;}
+
+table{width:100%;border-collapse:collapse;font-size:17px;}
+th{background:#f3e6ff;color:var(--purple);padding:8px;text-align:left;}
+td{padding:6px 8px;border-top:2px dashed #eadcf8;}
+td.hi{font-size:22px;font-weight:700;}
+.parent{background:#fffdf3;border:3px dashed var(--yellow);}
+footer{text-align:center;color:#7a6aa0;font-size:14px;margin:24px 0 10px;}
+
+@media (max-width:520px){.match{gap:8px;}.card.word{font-size:21px;}.row .s{font-size:22px;}}
+@media print{
+ body{background:#fff;padding:0;}
+ .back,.spk,.help,.btns,.check,.score,.speak .flash,.speak .ask,.speak .ans,.stars,.noprint{display:none!important;}
+ section{box-shadow:none;break-inside:avoid-page;border:2px solid #ccc;}
+ .big{animation:none;}
+ h1{color:#000;-webkit-text-fill-color:#000;background:none;}
+ .meaning{display:none!important;}
+ .card.done,.opt.ok,.opt.no{background:#fff;border-color:#e6d6f5;text-decoration:none;}
+ .wl input{border-bottom:2px solid #000;}
+}
+
+.sc{display:flex;align-items:flex-end;justify-content:center;}
+.sc .g{font-size:40px;line-height:1;}
+.sc .road{flex:1;max-width:160px;border-bottom:4px dotted #b9a3d6;margin:0 6px 12px;min-width:40px;}
+.sc .o{line-height:1;}
+.sc.near .o{font-size:44px;}
+.sc.far .o{font-size:26px;}
+.twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:12px;}
+.tw{border-radius:18px;padding:12px;text-align:center;}
+.tw.n{background:#e0f8ef;border:3px solid var(--teal);} .tw.f{background:#e3f2ff;border:3px solid var(--blue);}
+.tw .big{font-family:var(--hi);font-weight:700;font-size:32px;margin:6px 0 2px;}
+.tw .sm{font-size:15px;}
+.yv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;}
+.yv .r{background:#fcf9ff;border:2px solid #eadcf8;border-radius:16px;padding:10px;text-align:center;}
+.yv .s{font-family:var(--hi);font-size:24px;margin-top:6px;}
+.yv .s .gap{display:inline-block;min-width:2.2em;border-bottom:3px dashed var(--purple);color:var(--purple);font-weight:700;}
+.yv .pb{display:flex;gap:10px;justify-content:center;margin-top:8px;}
+.pbtn{font-family:var(--hi);font-size:22px;font-weight:700;border:3px solid #c77dff;background:#fff;border-radius:12px;padding:2px 18px;cursor:pointer;}
+.pbtn.ok{background:#e0f8ef;border-color:var(--teal);} .pbtn.no{background:#ffe6ea;border-color:var(--red);}
+.tag{display:inline-block;border-radius:50px;padding:2px 12px;font-size:16px;font-weight:bold;margin-top:4px;font-family:var(--hi);}
+.tag.pn{background:#e0f8ef;color:#04694f;border:2px solid var(--teal);} .tag.df{background:#e3f2ff;color:#1f6f99;border:2px solid var(--blue);}
+#fscene .g{font-size:70px;} #fscene.near .o{font-size:90px;} #fscene.far .o{font-size:50px;} #fscene .road{max-width:220px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../index.html">⬅️ Hindi</a>
+<a class="back" href="../../index.html">🏠 Home</a>
+<header>
+ <div class="big">🔭</div>
+ <h1>यह या वह?</h1>
+ <p class="sub">Hindi · Worksheet 2 · <b>This or that?</b></p>
+</header>
+
+<section>
+ <h2>✨ आज का जादुई वाक्य · Today's magic sentence</h2>
+ <div class="magic">
+  <div class="frame">वह <span class="gap">?</span> है।</div>
+  <div class="en">“That is ___.”  Use <b class="hi">यह</b> for things <b>near</b> you, and <b class="hi">वह</b> for things <b>far away</b>.</div>
+ </div>
+ <div class="twin">
+  <div class="tw n"><div class="sc near"><span class="g">👧</span><span class="o">🍎</span></div>
+   <div class="big">यह सेब है। <button class="spk" data-say="यह सेब है।">🔊</button></div>
+   <div class="sm">👋 <b class="hi">पास</b> (near) — I can touch it → <b class="hi">यह</b> (this)</div></div>
+  <div class="tw f"><div class="sc far"><span class="g">👧</span><span class="road"></span><span class="o">🌳</span></div>
+   <div class="big">वह पेड़ है। <button class="spk" data-say="वह पेड़ है।">🔊</button></div>
+   <div class="sm">🔭 <b class="hi">दूर</b> (far) — I can only point → <b class="hi">वह</b> (that)</div></div>
+ </div>
+</section>
+
+<section>
+ <h2>1️⃣ <span class="hi">याद है?</span> · Remember these?</h2>
+ <p class="how">Words from Worksheet 1! Tap a word from the box, then tap the gap where it belongs.</p>
+ <div class="bank" id="bank"></div>
+ <div class="rows" id="rows"></div>
+ <button class="btn b-ok check" id="check2">✅ जाँचो · Check</button>
+ <div class="score" id="s2"></div>
+</section>
+
+<section>
+ <h2>2️⃣ <span class="hi">मिलाओ</span> · Match the new words</h2>
+ <p class="how">Tap a picture, then tap its Hindi word. These are all things that are usually <b>far away</b> 🔭</p>
+ <div class="match"><div class="col" id="pics"></div><div class="col" id="words"></div></div>
+ <div class="score" id="s1"></div>
+</section>
+
+<section>
+ <h2>3️⃣ <span class="hi">यह या वह?</span> · This or that?</h2>
+ <p class="how">Is it near 👧 or far away? Tap <b class="hi">यह</b> or <b class="hi">वह</b>, then say the sentence.</p>
+ <div class="yv" id="yv"></div>
+ <div class="score" id="s3"></div>
+</section>
+
+<section>
+ <h2>4️⃣ <span class="hi">पहेली बूझो</span> · Riddles</h2>
+ <p class="how">Who am I? Careful — is it near (<b class="hi">यह</b>) or far (<b class="hi">वह</b>)? Tap 🔍 for the English meaning.</p>
+ <div id="riddles"></div>
+ <div class="score" id="s4"></div>
+</section>
+
+<section class="speak">
+ <h2>5️⃣ <span class="hi">बोलो!</span> · Say it!</h2>
+ <p class="how">Look: is it near or far? Read the word and say the <b>whole sentence</b>. Then press 🔊 to check!</p>
+ <div class="sc" id="fscene"><span class="g">👧</span><span class="road"></span><span class="o" id="fo">🍎</span></div>
+ <div class="fw hi" id="fword">सेब</div>
+ <div><span class="tag" id="ftag"></span></div>
+ <div class="ans" id="ans"></div>
+ <div class="btns">
+  <button class="btn b-peek" id="again">🔊 सुनो · Check</button>
+  <button class="btn b-ok" id="good">⭐ मैंने बोला! I said it</button>
+  <button class="btn b-again" id="hide">🙈 Hide words</button>
+ </div>
+ <div class="stars" id="stars"></div>
+ <div class="rule"><b>Remember:</b> 👋 near → <b class="hi">यह</b> · 🔭 far → <b class="hi">वह</b>. A ⭐ is only for the whole sentence! <b>Challenge:</b> go to the window and say 5 <b class="hi">वह</b> sentences about what you see outside.</div>
+</section>
+
+<section>
+ <h2>6️⃣ <span class="hi">खिड़की से देखो</span> · Look out of the window</h2>
+ <p class="how">Look outside and write 2 things that are far away. Then write 2 things near you.</p>
+ <div class="write">
+  <div class="wl">🔭 वह <input type="text" aria-label="far 1"> है।</div>
+  <div class="wl">🔭 वह <input type="text" aria-label="far 2"> है।</div>
+  <div class="wl">👋 यह <input type="text" aria-label="near 1"> है।</div>
+  <div class="wl">👋 यह <input type="text" aria-label="near 2"> है।</div>
+ </div>
+</section>
+
+<section>
+ <h2>📒 <span class="hi">नए शब्द</span> · New words</h2>
+ <table id="vocab"><tr><th>Picture</th><th>Hindi</th><th>English</th><th class="noprint">Listen</th></tr></table>
+</section>
+
+<section class="parent">
+ <h2>🌟 <span class="hi">शाबाश!</span></h2>
+ <p>Now you can talk about things near you <b>and</b> far away! Point at the sky tonight and say <b class="hi">“वह चाँद है।”</b> 🌙</p>
+ <p class="how" style="margin-top:8px"><b>Next time:</b> <span class="hi">मेरा नाम ___ है।</span> — talking about yourself!</p>
+</section>
+<footer>Made for Shreshta 🌼 · <span class="hi">हिंदी सीखें, मज़े से!</span></footer>
+</div>
+
+<script>
+let hiVoice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();hiVoice=v.find(x=>x.lang==='hi-IN')||v.find(x=>x.lang&&x.lang.startsWith('hi'))||null;}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(t){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';u.rate=0.8;if(hiVoice)u.voice=hiVoice;speechSynthesis.speak(u);}
+document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(b)say(b.dataset.say);});
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function scene(k,e){return k==='n'?`<div class="sc near"><span class="g">👧</span><span class="o">${e}</span></div>`:`<div class="sc far"><span class="g">👧</span><span class="road"></span><span class="o">${e}</span></div>`;}
+
+/* Part 1: revision fill */
+const P2=[['🌸','फूल'],['🐶','कुत्ता'],['📖','किताब'],['🪑','कुर्सी'],['💧','पानी'],['🏠','घर']];
+const bank=document.getElementById('bank'),rows=document.getElementById('rows');let selChip=null;
+shuffle(P2).forEach(([e,w])=>{const c=document.createElement('span');c.className='chip';c.textContent=w;bank.appendChild(c);});
+P2.forEach(([e,w])=>{const r=document.createElement('div');r.className='row';
+ r.innerHTML=`<span class="e">${e}</span><span class="s">यह <span class="blank" data-a="${w}">&nbsp;</span> है।</span><button class="spk" data-say="यह ${w} है।">🔊</button>`;rows.appendChild(r);});
+bank.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c||c.classList.contains('used'))return;bank.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');selChip=c;});
+rows.addEventListener('click',e=>{const b=e.target.closest('.blank');if(!b)return;
+ if(b.dataset.chip){const old=[...bank.children].find(x=>x.textContent===b.dataset.chip);if(old)old.classList.remove('used');}
+ if(selChip){b.textContent=selChip.textContent;b.dataset.chip=selChip.textContent;selChip.classList.add('used');selChip.classList.remove('sel');selChip=null;}
+ else{b.innerHTML='&nbsp;';delete b.dataset.chip;}b.classList.remove('ok','no');});
+document.getElementById('check2').onclick=()=>{let ok=0;rows.querySelectorAll('.blank').forEach(b=>{b.classList.remove('ok','no');if(!b.dataset.chip)return;
+ if(b.dataset.chip===b.dataset.a){b.classList.add('ok');ok++;}else b.classList.add('no');});
+ document.getElementById('s2').textContent=ok===P2.length?'🎉 You remembered all 6! शाबाश!':`${ok}/${P2.length} सही — fix the red ones and check again.`;};
+
+/* Part 2: match new words */
+const NEW=[['🌳','पेड़','tree'],['⛰️','पहाड़','mountain'],['⭐','तारा','star'],['☁️','बादल','cloud'],['🐦','चिड़िया','bird'],['✈️','हवाई जहाज़','aeroplane'],['⛵','नाव','boat'],['🐄','गाय','cow']];
+const pics=document.getElementById('pics'),words=document.getElementById('words');let selPic=null,matched=0;
+shuffle(NEW).forEach(([e,w])=>{const d=document.createElement('div');d.className='card pic';d.textContent=e;d.dataset.w=w;pics.appendChild(d);});
+shuffle(NEW).forEach(([e,w])=>{const d=document.createElement('div');d.className='card word';d.textContent=w;d.dataset.w=w;words.appendChild(d);});
+pics.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||c.classList.contains('done'))return;pics.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');selPic=c;});
+words.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||c.classList.contains('done'))return;
+ if(!selPic){say(c.dataset.w);return;}
+ if(c.dataset.w===selPic.dataset.w){c.classList.add('done');selPic.classList.add('done');selPic.classList.remove('sel');selPic=null;matched++;say('वह '+c.dataset.w+' है।');
+  if(matched===NEW.length)document.getElementById('s1').textContent='🎉 सब सही! All matched!';}
+ else{c.classList.add('wrong');setTimeout(()=>c.classList.remove('wrong'),400);}});
+
+/* Part 3: yah or vah */
+const YV=[['n','🍎','सेब'],['f','🌳','पेड़'],['f','🌙','चाँद'],['n','📖','किताब'],['f','⭐','तारा'],['n','⚽','गेंद'],['f','🐦','चिड़िया'],['n','🐱','बिल्ली']];
+const yv=document.getElementById('yv');let yvDone=0,yvFirst=0;
+YV.forEach(([k,e,w])=>{const d=document.createElement('div');d.className='r';const right=k==='n'?'यह':'वह';
+ d.innerHTML=scene(k,e)+`<div class="s"><span class="gap">?</span> ${w} है।</div><div class="pb"><button class="pbtn">यह</button><button class="pbtn">वह</button></div>`;
+ let tries=0,solved=false;
+ d.querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>{if(solved)return;tries++;
+  if(b.textContent===right){b.classList.add('ok');solved=true;d.querySelector('.gap').textContent=right;say(right+' '+w+' है।');yvDone++;if(tries===1)yvFirst++;
+   if(yvDone===YV.length)document.getElementById('s3').textContent=`🎯 ${yvFirst}/${YV.length} right on the first try!`;}
+  else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600);}});
+ yv.appendChild(d);});
+
+/* Part 4: riddles */
+const R=[
+ {q:'मैं बहुत <b>ऊँचा</b> हूँ। मेरी चोटी पर <b>बर्फ़</b> होती है। मैं बहुत दूर हूँ।',en:'I am very tall. There is snow on my top. I am very far away.',a:'वह पहाड़ है।',o:['वह पहाड़ है।','यह पहाड़ है।','वह बादल है।']},
+ {q:'मैं <b>गोल</b> हूँ। मैं तुम्हारे <b>हाथ</b> में हूँ।',en:'I am round. I am in your hand.',a:'यह गेंद है।',o:['वह गेंद है।','यह गेंद है।','यह सेब है।']},
+ {q:'मेरे <b>पंख</b> हैं, पर मैं चिड़िया नहीं हूँ। मैं ऊपर <b>आसमान</b> में उड़ता हूँ।',en:'I have wings, but I am not a bird. I fly high up in the sky.',a:'वह हवाई जहाज़ है।',o:['वह चिड़िया है।','वह हवाई जहाज़ है।','यह हवाई जहाज़ है।']},
+ {q:'मैं आसमान में <b>तैरता</b> हूँ। मुझसे <b>बारिश</b> होती है।',en:'I float in the sky. Rain comes from me.',a:'वह बादल है।',o:['वह तारा है।','यह बादल है।','वह बादल है।']},
+ {q:'मैं तुम्हारी <b>गोद</b> में बैठी हूँ। मैं <b>“म्याऊँ”</b> करती हूँ।',en:'I am sitting in your lap. I say “meow”.',a:'यह बिल्ली है।',o:['यह बिल्ली है।','वह बिल्ली है।','यह कुत्ता है।']},
+ {q:'मैं दूर <b>खेत</b> में <b>घास</b> खाती हूँ। मैं दूध देती हूँ।',en:'I eat grass far away in the field. I give milk.',a:'वह गाय है।',o:['यह गाय है।','वह गाय है।','वह पेड़ है।']},
+ {q:'मैं <b>पानी</b> पर चलती हूँ। मेरे <b>पहिए</b> नहीं हैं। मैं नदी में दूर हूँ।',en:'I move on water. I have no wheels. I am far away on the river.',a:'वह नाव है।',o:['वह गाड़ी है।','वह नाव है।','यह नाव है।']},
+ {q:'मैं रात को आसमान में <b>टिमटिमाता</b> हूँ। मैं <b>चाँद</b> का दोस्त हूँ।',en:'I twinkle in the sky at night. I am the moon\'s friend.',a:'वह तारा है।',o:['वह तारा है।','वह सूरज है।','यह तारा है।']}
+];
+const rd=document.getElementById('riddles');let rScore=0,rDone=0;
+R.forEach((r,i)=>{const d=document.createElement('div');d.className='riddle';const plain=r.q.replace(/<[^>]+>/g,'');
+ d.innerHTML=`<div class="q">${i+1}. ${r.q}<br><b style="color:var(--purple)">मैं कौन हूँ?</b></div>
+ <div class="tools"><button class="spk" data-say="${plain} मैं कौन हूँ?">🔊 सुनो</button><button class="help">🔍 मदद · meaning</button></div>
+ <div class="meaning">${r.en} <b>Who am I?</b></div>
+ <div class="opts">${shuffle(r.o).map(o=>`<button class="opt" data-o="${o}">${o}</button>`).join('')}</div><div class="fb"></div>`;
+ d.querySelector('.help').onclick=()=>d.querySelector('.meaning').classList.toggle('show');
+ let first=true,solved=false;
+ d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(solved)return;
+  if(b.dataset.o===r.a){b.classList.add('ok');solved=true;rDone++;if(first)rScore++;say(r.a);d.querySelector('.fb').innerHTML='✅ <b class="hi">सही!</b> Now say it out loud: <b class="hi">'+r.a+'</b>';
+   if(rDone===R.length)document.getElementById('s4').textContent=`🧩 पहेली चैंपियन! ${rScore}/${R.length} on the first try`;}
+  else{b.classList.add('no');first=false;const near=r.a.startsWith('यह');
+   d.querySelector('.fb').textContent=(b.dataset.o.split(' ')[0]!==r.a.split(' ')[0])?(near?'🤔 Is it near you or far away? It\'s near!':'🤔 Is it near you or far away? It\'s far!'):'🤔 Read the clue again!';}});
+ rd.appendChild(d);});
+
+/* Part 5: speaking */
+const SP=[['n','💧','पानी'],['f','☀️','सूरज'],['n','🌸','फूल'],['f','⛰️','पहाड़'],['n','✏️','पेंसिल'],['f','🐄','गाय'],['f','☁️','बादल'],
+ ['n','🪑','कुर्सी'],['f','✈️','हवाई जहाज़'],['n','🥭','आम'],['f','⛵','नाव'],['f','🚗','गाड़ी'],['n','🏠','घर'],['f','🐶','कुत्ता'],['n','📖','किताब'],['f','⭐','तारा']];
+let deck=shuffle(SP),idx=0,stars=0,hideW=false;
+const fs=document.getElementById('fscene'),fo=document.getElementById('fo'),fword=document.getElementById('fword'),ftag=document.getElementById('ftag'),ans=document.getElementById('ans');
+function show(){const [k,e,w]=deck[idx%deck.length];fs.className='sc '+(k==='n'?'near':'far');fo.textContent=e;fword.textContent=w;
+ fword.style.visibility=hideW?'hidden':'visible';ftag.className='tag '+(k==='n'?'pn':'df');ftag.textContent=k==='n'?'👋 पास · near':'🔭 दूर · far';
+ ans.textContent=(k==='n'?'यह ':'वह ')+w+' है।';ans.style.visibility='hidden';}
+function next(){idx++;if(idx%deck.length===0)deck=shuffle(SP);show();}
+document.getElementById('good').onclick=()=>{stars++;document.getElementById('stars').textContent='⭐'.repeat(stars%10||10)+(stars>=10?`  ×${stars}`:'');say('शाबाश!');next();};
+document.getElementById('again').onclick=()=>{ans.style.visibility='visible';say(ans.textContent);};
+document.getElementById('hide').onclick=e=>{hideW=!hideW;fword.style.visibility=hideW?'hidden':'visible';e.target.textContent=hideW?'👀 Show words':'🙈 Hide words';};
+show();
+
+/* vocab */
+const vt=document.getElementById('vocab');
+[...NEW,['👋','पास','near'],['🔭','दूर','far'],['👉','यह','this (near)'],['👉','वह','that (far)']].forEach(([e,w,en])=>{const tr=document.createElement('tr');
+ tr.innerHTML=`<td style="font-size:28px">${e}</td><td class="hi">${w}</td><td>${en}</td><td class="noprint"><button class="spk" data-say="${w}">🔊</button></td>`;vt.appendChild(tr);});
+</script>
+</body>
+</html>
