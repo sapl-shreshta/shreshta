@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>वर्णाः – Colours in Sanskrit</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#a686aa;color:#2e3192;font-family:"Nirmala UI","Noto Sans Devanagari","Kohinoor Devanagari",system-ui,sans-serif;padding:clamp(8px,2.5vw,28px)}
+main{background:#ffe6dc;max-width:780px;margin:auto;min-height:calc(100vh - 56px);padding:18px clamp(14px,4vw,40px) 32px;display:flex;flex-direction:column}
+h1{color:#c8141c;text-align:center;margin:0 0 10px;font-size:2.3rem;line-height:1.4}
+#bar{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:6px}
+#bar div{height:26px;background:#e9c9c0;border:1px solid #a0525a;position:relative;overflow:hidden}
+#bar i{position:absolute;inset:0;transform-origin:left;transition:transform .4s}
+#phase{text-align:center;font-size:.95rem;margin:4px 0 18px;color:#5b3f60}
+#stage{flex:1}
+.ask{text-align:center;font-size:1.3rem;margin:0 0 16px;font-weight:600}
+.word{font-size:clamp(1.9rem,7vw,2.8rem);text-align:center;font-weight:700;line-height:1.5;margin:0 0 16px}
+.big{height:130px;border:2px solid #a0525a;margin-bottom:20px}
+.emoji{font-size:6rem;text-align:center;line-height:1.3;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.eight{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid #a0525a;background:#fff8f4;border-radius:6px;min-height:62px;font-size:1.35rem;font-weight:600;padding:6px 10px;touch-action:manipulation}
+button:hover:not(:disabled){border-color:#2e3192}
+button:focus-visible{outline:4px solid #2e3192;outline-offset:2px}
+button:disabled{cursor:default}
+.sw{min-height:84px}
+.good{outline:5px solid #007a3d;outline-offset:2px}.bad{outline:5px dashed #c8141c;outline-offset:2px}
+.sel{outline:5px solid #2e3192;outline-offset:2px}.gone{opacity:.2}
+.go{display:block;margin:22px auto 0;background:#2e3192;color:#fff;padding:8px 36px}
+.plain{display:block;margin:18px auto 0;background:none;border:0;text-decoration:underline;font-size:1rem;min-height:44px;font-weight:400}
+#fb{min-height:60px;margin-top:18px;text-align:center;font-size:1.2rem}
+.cmp{display:flex;align-items:center;gap:14px;justify-content:center;margin:8px 0}
+.cmp span{width:110px;height:40px;border:1px solid #a0525a}
+.row{display:grid;grid-template-columns:minmax(130px,1fr) 2fr 52px;gap:12px;align-items:center;margin-bottom:10px}
+.row b{font-size:1.3rem;display:block}.row small{color:#5b3f60;font-size:.9rem}
+.row .c{height:52px;border:1px solid #a0525a}.row button{min-height:48px;padding:0}
+.slots{display:flex;justify-content:center;align-items:center;gap:8px;margin-bottom:22px;font-size:1.9rem;font-weight:700;flex-wrap:wrap}
+.slots button{min-width:66px;font-size:1.8rem}.slots .empty{border-style:dashed;background:none}
+.tiles{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.tiles button{min-width:70px;font-size:1.8rem}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}.match button{width:100%;min-height:54px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<h1>वर्णाः</h1><div id="bar" aria-hidden="true"></div><p id="phase"></p>
+<div id="stage"></div><div id="fb" aria-live="polite"></div>
+</main><script>
+const C=[
+ {s:['र','क्त'],t:'raktavarṇaḥ',e:'red',h:'#ed1c24',o:['🍓','🚒']},
+ {s:['पी','त'],t:'pītavarṇaḥ',e:'yellow',h:'#fff200',o:['🍌','🐥']},
+ {s:['श्वे','त'],t:'śvetavarṇaḥ',e:'white',h:'#ffffff',o:['🦢','🦷']},
+ {s:['नी','ल'],t:'nīlavarṇaḥ',e:'blue',h:'#2e3192',o:['🐳','👖']},
+ {s:['ह','रि','त'],t:'haritavarṇaḥ',e:'green',h:'#00a651',o:['🐸','🥦']},
+ {s:['पा','ट','ल'],t:'pāṭalavarṇaḥ',e:'pink',h:'#ec008c',o:['🌸','🐷']},
+ {s:['कौ','स्तु','भ'],t:'kaustubhavarṇaḥ',e:'orange',h:'#f99d3e',o:['🥕','🎃']},
+ {s:['श्या','म','ल'],t:'śyāmalavarṇaḥ',e:'dark grey / black',h:'#59554c',o:['🐘','🦍']}];
+C.forEach(c=>{c.w=c.s.join('')+'वर्णः'});
+const TOP=4,$=id=>document.getElementById(id),stage=$('stage'),fb=$('fb');
+let n,last,cur,busy,matched,finals,checkMode=false;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.random()*a.length|0];
+const el=(tag,cls,txt,par=stage)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=txt;par.append(x);return x};
+const btn=(txt,fn,cls,par)=>{const b=el('button',cls,txt,par);b.onclick=()=>fn(b);return b};
+const clear=()=>{stage.replaceChildren();fb.replaceChildren()};
+const swatch=(b,c)=>{b.style.background=c.h;return b};
+let voice=null;
+function findVoice(){if(!window.speechSynthesis)return;const v=speechSynthesis.getVoices();voice=v.find(x=>/^sa/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null}
+findVoice();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{findVoice();if(cur==='learn')learn()};
+function say(c){if(!voice)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(c.w);u.voice=voice;u.lang=voice.lang;u.rate=.75;speechSynthesis.speak(u)}
+function bar(){$('bar').replaceChildren();C.forEach(c=>{const d=el('div','',null,$('bar')),i=el('i','',null,d);i.style.background=c.h;i.style.transform=`scaleX(${c.lv/TOP})`})}
+
+function start(){n=0;last=null;matched=false;finals=0;checkMode=false;C.forEach(c=>{c.lv=0;c.due=0;c.miss=0});bar();learn()}
+function learn(){cur='learn';clear();$('phase').textContent='Look at each colour and read its name aloud.';
+ C.forEach(c=>{const r=el('div','row'),d=el('div','',null,r);el('b','',c.w,d);el('small','',c.t+' · '+c.e,d);swatch(el('div','c',null,r),c);
+  if(voice)btn('🔊',()=>say(c),'',r).setAttribute('aria-label','Hear '+c.t)});
+ btn("I'm ready",next,'go')}
+
+/* Practice: each colour climbs 4 levels, a different kind of question at each. A miss drops it a level. */
+function next(){busy=false;checkMode=false;bar();
+ if(C.every(c=>c.lv>=TOP))return matched?finalCheck():match();
+ $('phase').textContent='Fill every colour bar. Tricky colours come back again.';
+ let p=C.filter(c=>c.lv<TOP&&c!==last&&c.due<=n);
+ if(p.length){const m=Math.min(...p.map(c=>c.lv));p=p.filter(c=>c.lv===m)}
+ else{p=C.filter(c=>c.lv>=TOP&&c!==last);if(!p.length)p=C.filter(c=>c!==last)}
+ const c=pick(p);last=c;n++;
+ const kinds=[['toColour'],['toWord'],['object','yesno',...(voice?['listen']:[])],['build']];
+ ask(c,pick(kinds[Math.min(c.lv,TOP-1)]))}
+
+function ask(c,kind,all){clear();cur={c,kind};
+ const ch=shuffle(all?C:[c,...shuffle(C.filter(x=>x!==c)).slice(0,3)]);
+ const words=()=>{const g=el('div','opts'+(all?' eight':''));ch.forEach(x=>{const b=btn(x.w,b=>answer(x===c,x,b),'',g);b.c=x})};
+ const swatches=()=>{const g=el('div','opts'+(all?' eight':''));ch.forEach((x,i)=>{const b=swatch(btn('',b=>answer(x===c,x,b),'sw',g),x);b.c=x;b.setAttribute('aria-label',x.e)})};
+ if(kind==='toColour'){el('p','ask','Tap this colour:');el('p','word',c.w);swatches()}
+ if(kind==='toWord'){el('p','ask','What is this colour called?');swatch(el('div','big'),c);words()}
+ if(kind==='object'){el('p','ask','What colour is this?');el('div','emoji',pick(c.o));words()}
+ if(kind==='listen'){el('p','ask','Read and listen, then tap the colour.');el('p','word',c.w);btn('🔊 Hear it again',()=>say(c),'go').style.marginBottom='20px';
+  swatches();say(c)}
+ if(kind==='yesno'){const yes=Math.random()<.5,x=yes?c:pick(C.filter(y=>y!==c));cur.yes=yes;
+  el('p','ask','Does the name match the colour?');swatch(el('div','big'),c);el('p','word',x.w);
+  const g=el('div','opts');btn('✓ Yes',b=>answer(yes,x,b),'',g);btn('✗ No',b=>answer(!yes,yes?null:x,b),'',g)}
+ if(kind==='build')build(c);
+ if(!all)btn("I don't know yet",()=>answer(false,null),'plain')}
+
+function build(c){el('p','ask','Build the name of this colour.');swatch(el('div','big'),c);
+ const extra=shuffle([...new Set(C.flatMap(x=>x.s))].filter(s=>!c.s.includes(s))).slice(0,4);
+ const slots=el('div','slots'),tiles=el('div','tiles'),put=c.s.map(()=>null);
+ const T=shuffle([...c.s,...extra]).map(s=>{const b=btn(s,b=>{const i=put.indexOf(null);if(busy||i<0)return;put[i]=b;b.disabled=true;b.classList.add('gone');draw();
+  if(!put.includes(null)){answer(put.every((p,k)=>p.textContent===c.s[k]),null)}},'',tiles);return b});
+ function draw(){slots.replaceChildren();put.forEach((p,i)=>{const b=btn(p?p.textContent:'',()=>{if(!p||busy)return;put[i]=null;p.disabled=false;p.classList.remove('gone');draw()},p?'':'empty',slots);b.setAttribute('aria-label',p?'Remove '+p.textContent:'Empty space')});el('span','','वर्णः',slots)}
+ draw()}
+
+function answer(ok,chosen,b){if(busy)return;busy=true;const c=cur.c;
+ if(checkMode)return finalAnswer(ok);
+ stage.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.c===c)x.classList.add('good')});
+ if(b)b.classList.add(ok?'good':'bad');
+ c.due=n+2;
+ if(ok){c.lv=Math.min(TOP,c.lv+1);fb.textContent='साधु! Well done!';say(c);bar();setTimeout(next,1200)}
+ else{c.miss++;c.lv=Math.max(0,Math.min(c.lv,TOP-1)-1);bar();
+  el('div','','Not yet. Look carefully and read it aloud:',fb);line(c);
+  if(chosen&&chosen!==c)line(chosen);
+  say(c);btn('Next',next,'go',fb).focus();fb.scrollIntoView({block:'nearest'})}}
+function line(c){const r=el('div','cmp',null,fb);swatch(el('span','',null,r),c);el('b','',c.w,r)}
+
+/* Matching: any colour in a wrong pair goes back to practice. */
+function match(){cur='match';clear();matched=true;$('phase').textContent='Matching round';
+ el('p','ask','Tap a name, then tap its colour.');
+ const g=el('div','match'),L=shuffle(C),R=shuffle(C),bad=new Set();let sel=null,left=C.length;
+ L.forEach((c,i)=>{const w=btn(c.w,b=>{if(sel)sel.b.classList.remove('sel');sel={c,b};b.classList.add('sel');fb.textContent=''},'',g);w.w=c;
+  const x=R[i],s=swatch(btn('',b=>{if(!sel){fb.textContent='Tap a name first.';return}
+   if(sel.c===x){sel.b.disabled=b.disabled=true;sel.b.classList.add('gone');b.classList.add('gone');fb.textContent='साधु!';
+    if(!--left){fb.textContent='All matched!';bad.forEach(c=>{c.lv=2;c.miss++;c.due=0});btn('Next',next,'go',fb)}}
+   else{bad.add(sel.c);bad.add(x);fb.textContent='Not a match. Try again.'}
+   sel.b.classList.remove('sel');sel=null},'',g),x);s.c=x;s.setAttribute('aria-label',x.e)})}
+
+/* Last check: all 8 options, no hints. Every colour must be right in one go. */
+let F;
+function finalCheck(){cur='intro';clear();finals++;$('phase').textContent='Last check';
+ el('p','ask','All 8 colours, all 8 choices, no hints.');
+ btn('Start',()=>{F={q:shuffle(C),i:0,wrong:[]};finalAsk()},'go')}
+function finalAsk(){busy=false;checkMode=true;
+ if(F.i===F.q.length)return finalDone();
+ $('phase').textContent=`Last check: ${F.i+1} of 8`;
+ ask(F.q[F.i],(F.i+finals)%2?'toWord':'toColour',true)}
+function finalAnswer(ok){if(!ok)F.wrong.push(cur.c);F.i++;finalAsk()}
+function finalDone(){checkMode=false;busy=false;
+ if(!F.wrong.length)return win();
+ clear();cur='retry';F.wrong.forEach(c=>{c.lv=1;c.miss++;c.due=0});bar();last=null;
+ $('phase').textContent='Almost there';el('p','ask',`${8-F.wrong.length} of 8 right. Practise these, then try the last check again:`);
+ F.wrong.forEach(line);btn('Practise',next,'go',fb)}
+function win(){cur='win';clear();$('phase').textContent='';
+ el('p','word','साधु! साधु!');el('p','ask','You know all 8 colours in Sanskrit.');
+ const m=C.filter(c=>c.miss).sort((a,b)=>b.miss-a.miss);
+ el('p','ask',m.length?'Read these again tomorrow (they had some misses):':'Not a single miss!');
+ m.forEach(c=>{const r=el('div','cmp');swatch(el('span','',null,r),c);el('b','',c.w,r);el('small','',`${c.miss} missed`,r)});
+ btn('Play again',start,'go')}
+start();
+</script></body></html>
