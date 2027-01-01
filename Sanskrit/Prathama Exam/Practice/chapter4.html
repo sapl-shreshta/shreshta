@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>चतुर्थः पाठः (Chapter 4) – Sanskrit practice</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#a686aa;color:#2e3192;font-family:"Nirmala UI","Noto Sans Devanagari","Kohinoor Devanagari",system-ui,sans-serif;padding:clamp(8px,2.5vw,28px)}
+main{background:#ffe6dc;max-width:820px;margin:auto;min-height:calc(100vh - 56px);padding:18px clamp(14px,4vw,40px) 32px}
+h1{color:#c8141c;text-align:center;margin:0 0 6px;font-size:2.2rem;line-height:1.4}
+h2{color:#00693a;font-size:1.25rem;margin:22px 0 8px}
+#bar{height:16px;background:#e9c9c0;border:1px solid #a0525a;margin:0 0 6px}#bar i{display:block;height:100%;width:0;background:#00803f;transition:width .4s}
+#phase{text-align:center;margin:4px 0 18px;color:#5b3f60;min-height:1.3em}
+.ask{text-align:center;font-size:1.3rem;margin:0 0 14px;font-weight:600}
+.show{text-align:center;font-size:clamp(1.6rem,5.5vw,2.3rem);font-weight:700;line-height:1.5;margin:0 0 20px}
+.show small,.note{font-size:1.1rem;font-weight:400;color:#5b3f60}.show small{display:block}
+.emo{font-size:4rem;line-height:1.3;letter-spacing:.1em}
+.show img{height:200px;max-width:100%;border:2px solid #a0525a;display:block;margin:auto}
+.scene{display:flex;align-items:center;justify-content:center;gap:10px;font-size:3.6rem;line-height:1.3}
+.scene i{flex:0 1 200px;border-bottom:6px dotted #a0525a}.scene .far{font-size:2.3rem}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid #a0525a;background:#fff8f4;border-radius:6px;min-height:60px;font-size:1.3rem;font-weight:600;padding:6px 12px;touch-action:manipulation}
+button:hover:not(:disabled){border-color:#2e3192}button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid #2e3192;outline-offset:2px}
+button:disabled{cursor:default}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.opts img{height:110px;max-width:100%;display:block;margin:auto}
+.good{outline:5px solid #007a3d;outline-offset:2px}.bad{outline:5px dashed #c8141c;outline-offset:2px}
+.sel{outline:5px solid #2e3192;outline-offset:2px}.gone{opacity:.2}
+.go{display:block;margin:22px auto 0;background:#2e3192;color:#fff;padding:8px 36px}
+.plain{display:block;margin:16px auto 0;background:none;border:0;text-decoration:underline;font-size:1rem;min-height:44px;font-weight:400}
+#fb{min-height:60px;margin-top:18px;text-align:center;font-size:1.2rem}#fb b{font-size:1.5rem}
+.slots,.tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;align-items:flex-end}.slots{margin-bottom:24px}
+.slots label{display:grid;gap:4px;text-align:center;color:#5b3f60}.slots button{min-width:96px}.slots .empty{border-style:dashed;background:none}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.words button{font-size:1.4rem;padding:8px}.words small{display:block;font-size:1rem;font-weight:400;color:#5b3f60}
+table{border-collapse:collapse;width:100%;font-size:1.3rem;font-weight:600}th{font-size:1.05rem;color:#00693a}th,td{padding:8px 6px;border-bottom:1px solid #d9a9a0;text-align:left;vertical-align:top}
+td small{display:block;font-size:.95rem;font-weight:400;color:#5b3f60}.lesson p{font-size:1.15rem;line-height:1.6;margin:8px 0}
+em{font-style:normal;color:#c8141c}
+.hub{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.hub button{width:100%;display:grid;grid-template-columns:2.2em 1fr auto;gap:8px;align-items:center;text-align:left}
+.hub small{display:block;font-size:1rem;font-weight:400;color:#5b3f60}.hub .st{font-size:1rem;font-weight:600}
+.hub .done{border-color:#007a3d}.hub .st.ok{color:#00693a}.hub .now{background:#2e3192;color:#fff}.hub .now small{color:#fff}
+details{margin-top:26px;color:#5b3f60}
+.rev{border-top:1px solid #d9a9a0;padding:12px 0;text-align:center;font-size:1.15rem}.rev b{font-size:1.4rem;color:#00693a;display:block}
+.rev .show{font-size:1.5rem;margin:4px 0}.rev .emo,.rev .scene{font-size:2.4rem}.rev img{height:100px}
+@media(max-width:520px){.opts button{font-size:1.1rem}th,td{font-size:1.05rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<button class="plain" id="home" style="margin:0" hidden>← All steps</button>
+<h1 id="title"></h1><div id="bar"><i></i></div><p id="phase"></p><div id="stage"></div><div id="fb" aria-live="polite"></div>
+</main><script>
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id),stage=$('stage'),fb=$('fb');
+const R=n=>Math.random()*n|0,pick=a=>a[R(a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const el=(t,c,h,par=stage)=>{const x=document.createElement(t);if(c)x.className=c;if(h!=null)x.innerHTML=h;par.append(x);return x};
+const btn=(h,fn,c,par)=>{const b=el('button',c,h,par);b.onclick=()=>fn(b);return b};
+const clear=()=>{stage.replaceChildren();fb.replaceChildren();scrollTo(0,0)};
+const phase=t=>$('phase').textContent=t,bar=f=>$('bar').firstChild.style.width=100*f+'%';
+let voice=null;const syn=window.speechSynthesis;
+const fv=()=>{const v=syn.getVoices();voice=v.find(x=>/^sa/i.test(x.lang))||v.find(x=>/^hi/i.test(x.lang))||null};
+if(syn){fv();syn.onvoiceschanged=fv}
+function say(t){if(!voice||!t)return;syn.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.75;syn.speak(u)}
+let store={};try{store=JSON.parse(localStorage.chapter4||'{}')}catch(e){}
+store.done=store.done||{};store.master=store.master||{};
+const save=()=>{try{localStorage.chapter4=JSON.stringify(store)}catch(e){}};
+
+/* ---------- language ---------- */
+const VAC=['एकवचनम्','द्विवचनम्','बहुवचनम्'],VACE=VAC.map((v,i)=>v+[' (one)',' (two)',' (many)'][i]);
+const others=(a,x)=>a.filter(y=>y!==x),st=a=>a.join(' ')+' ।',qs=a=>a.join(' ')+' ?';
+const pickN=(a,n)=>shuffle(a).slice(0,n);
+/* नि and न turn into णि and ण after र, ष or ऋ when only vowels, क- or प-group letters, य, व, ह come between */
+const nati=s=>{let r=false;for(const c of s){if('रषऋृ'.includes(c))r=true;else if(/[क-ह]/.test(c)&&!'कखगघङपफबभमयवह'.includes(c))r=false}return r};
+/* inside a sentence म् is written ं when the next word starts with a consonant */
+const nas=(w,next)=>w.endsWith('म्')&&/^[क-ह]/.test(next)?w.slice(0,-2)+'ं':w;
+const put=(t,w)=>{const rest=t.replace('{} ','');return nas(w,rest)+' '+rest};
+/* noun forms. Feminine nouns are given with their ा */
+const nom=(k,g,n)=>g==='f'?[k,k.slice(0,-1)+'े',k+'ः'][n]:k+['ः','ौ','ाः'][n];
+const ins=(k,g,n)=>g==='f'?[k.slice(0,-1)+'या',k+'भ्याम्',k+'भिः'][n]:k+[nati(k)?'ेण':'ेन','ाभ्याम्','ैः'][n];
+const syll=w=>w.match(/(?:[क-ह]्)*[ऄ-ह][ा-ौंः]*(?:[क-ह]्$)?/g);
+
+/* word: [English, picture, look-alike group] */
+const PEOPLE={'छात्रः':['student','🎒','st'],'शिष्यः':['pupil, disciple','','st'],'सतीर्थ्यः':['classmate','','st'],'शिक्षकः':['teacher','🧑‍🏫','te'],'अध्यापकः':['teacher','🧑‍🏫','te'],
+ 'जनकः':['father','👨'],'बालिका':['girl','👧'],'महिला':['woman','👩'],'मालाकारः':['garland maker',''],'कुविन्दः':['weaver',''],'चित्रकारः':['painter','🧑‍🎨'],'सज्जनः':['good person','']};
+const THINGS={'माला':['garland',''],'तन्तुः':['thread','🧵'],'वस्त्रम्':['cloth, clothes','👕','cl'],'अम्बरम्':['cloth, clothes','👕','cl'],'चित्रम्':['picture','🖼️'],'तृणम्':['grass','🌱'],'हरिणः':['deer','🦌'],'वनम्':['forest','🌳'],
+ 'दूरदर्शनम्':['television','📺'],'सम्भाषणम्':['conversation','💬'],'दया':['kindness, mercy',''],'धर्मः':['dharma, right conduct','']};
+const KINDS={'कार्पासम्':['made of cotton',''],'कौशेयम्':['made of silk',''],'और्णम्':['woollen, made of wool','🐑'],'अमूल्यम्':['priceless, very precious','💎'],'हरितम्':['green','🟢'],'सुन्दरम्':['beautiful',''],'प्रियम्':['dear, well liked','❤️'],'कीदृशम्':['what kind of?','❓']};
+const VERB1={'करोति':['does',''],'रचयति':['makes, puts together',''],'वयति':['weaves',''],'लिखति':['writes, draws','✏️'],'खादति':['eats','😋'],'पठति':['reads, studies','📖'],'पाठयति':['teaches','🧑‍🏫'],'गायति':['sings','🎤'],'अस्ति':['is','']};
+const VERB2={'आह्वयति':['calls','📣'],'निन्दति':['blames, speaks ill of',''],'प्रशंसति':['praises','👏'],'आगच्छति':['comes',''],'गच्छति':['goes','','go'],'चलति':['moves','','go'],'राजते':['shines',''],'हसति':['laughs','😄'],'क्रीडति':['plays','⚽'],'पश्यति':['sees, watches','👀']};
+
+/* ---------- question makers ---------- */
+let hard=false;
+function mc(ask,show,right,wrongs,o={}){const seen=new Set([right]),w=shuffle(wrongs).filter(x=>!seen.has(x)&&seen.add(x)).slice(0,hard?(o.max||5):3);
+ return{ask,show,right,say:o.say,auto:o.auto,opts:shuffle([right,...w])}}
+/* tiles: ans is one right answer; check() may accept others */
+const same=(a,b)=>[...a].sort().join()===[...b].sort().join();
+function tl(ask,show,ans,extra,o={}){return{ask,show,ans,right:o.right||ans.join(o.join??' '),say:o.say,labels:o.labels,tiles:shuffle([...ans,...new Set(extra.filter(x=>!ans.includes(x)))]),
+ check:o.check||(o.ordered?a=>a.every((x,i)=>x===ans[i]):a=>same(a,ans))}}
+const clash=(a,b)=>a[0]===b[0]||!!a[2]&&a[2]===b[2];
+function vocab(D){const ks=Object.keys(D);return ks.map(k=>{const far=ks.filter(x=>x!==k&&!clash(D[x],D[k]));
+ const mean=x=>(D[x][1]?`<span style="font-size:1.6em">${D[x][1]}</span> `:'')+D[x][0];
+ const toMean=()=>mc('What does this mean?',k,mean(k),far.map(mean),{say:k});
+ const toWord=()=>mc('Which word is it?',mean(k),k,far,{say:k});
+ const build=()=>{const s=syll(k),ex=pickN([...new Set(ks.flatMap(syll))].filter(x=>!s.includes(x)),4),tw=ks.filter(x=>x!==k&&D[x][0]===D[k][0]);
+  return tl('Build the word.',mean(k)+(tw.length?`<small>not ${tw[0]}, the other one</small>`:''),s,ex,{ordered:true,join:'',say:k})};
+ const listen=()=>voice?mc('Read and listen. What does it mean?',k,mean(k),far.map(mean),{say:k,auto:true}):toWord();
+ return{id:k,L:[toMean,toWord,()=>pick([build,build,listen])()]}})}
+const wordCards=D=>'<div class="words">'+Object.keys(D).map(k=>`<button data-say="${k}">${k}<small>${D[k][1]||''} ${D[k][0]}</small></button>`).join('')+'</div>';
+const chunk=(a,n)=>{const r=[];a=shuffle(a);const c=Math.ceil(a.length/n);for(let i=0;i<c;i++)r.push(a.filter((_,j)=>j%c===i));return r};
+const vocabPairs=D=>()=>chunk(Object.keys(D),6).map(g=>g.map(k=>({l:k,r:(D[k][1]||'')+' '+D[k][0],k:D[k][0],it:k})));
+const table=(rows,head=VAC)=>`<table><tr>${head.map((h,i)=>`<th>${h}${head===VAC?'<small> '+['one','two','three or more'][i]+'</small>':''}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${Array.isArray(c)?c[0]+`<small>${c[1]}</small>`:c}</td>`).join('')}</tr>`).join('')}</table>`;
+const eng=t=>`<small>${t}</small>`,note=t=>`<span class="note" style="font-size:1.4rem">${t}</span>`;
+const pairOf=(id,l,r)=>({l,r,k:r,it:id});
+
+/* ---------- 1: I, we, you ---------- */
+const PR=[['अहम्','आवाम्','वयम्'],['त्वम्','युवाम्','यूयम्']],PRE=[['I','we two','we (many)'],['you (one)','you two','you (many)']],ALLP=PR.flat();
+const SIT=[['You talk about yourself.','You talk about yourself and one friend.','Your whole class talks about itself.'],['You talk to one friend.','You talk to two friends together.','You talk to the whole class.']];
+const six=[0,1].flatMap(a=>[0,1,2].map(n=>[a,n]));
+const pron=six.map(([a,n])=>{const w=PR[a][n];return{id:w,L:[
+ ()=>mc('What does this mean?',w,PRE[a][n],PRE.flat(),{say:w}),
+ ()=>mc('Which word do you use?',note(SIT[a][n]),w,ALLP,{say:w}),
+ ()=>{const o=[0,1,2].filter(i=>i!==n);return tl('Write the other two numbers.',w+eng(VAC[n]),o.map(i=>PR[a][i]),PR[1-a],{ordered:true,labels:o.map(i=>VAC[i]),say:PR[a].join(', '),right:PR[a].join(' – ')})}]}});
+
+/* ---------- 2: who are you? The answer turns you into I ---------- */
+const QM=['कः','कौ','के'],QF=['का','के','काः'],QW=(g,n)=>(g==='f'?QF:QM)[n];
+/* person asked about (0 = I, we; 1 = you), number, noun, gender. The first five are in the book. */
+const WHO=[[1,0,'शिक्षक','m'],[1,1,'शिष्य','m'],[0,1,'शिक्षक','m'],[0,2,'छात्र','m'],[1,2,'महिला','f'],[1,0,'बालिका','f'],[1,1,'महिला','f'],[0,0,'छात्र','m']];
+const who=WHO.map(([a,n,k,g])=>{const w=QW(g,n),N=nom(k,g,n),q=qs([nas(PR[a][n],w),w]),A=[nas(PR[1-a][n],N),N],sp=(p,i)=>st([nas(p,N),nom(k,g,i)]);return{id:'w'+a+n+k,L:[
+ ()=>mc('Someone asks you this. Finish your answer.',`${q}<br>____ ${N} ।`,A[0],ALLP.map(p=>nas(p,N)),{say:A.join(' ')}),
+ ()=>mc('Which question word fits?',`${nas(PR[a][n],'क')} ____ ?<br>${st(A)}`,w,[...QM,...QF],{say:nas(PR[a][n],w)+' '+w}),
+ ()=>mc('Answer in Sanskrit.',q,st(A),[sp(PR[a][n],n),...[0,1,2].filter(i=>i!==n).flatMap(i=>[sp(PR[1-a][n],i),sp(PR[1-a][i],n)])],{say:A.join(' ')}),
+ ()=>tl('Build the answer.',`${q}${eng(['one','two','many'][n]+': '+{शिक्षक:'teacher',शिष्य:'pupil',छात्र:'student',महिला:'woman',बालिका:'girl'}[k])}`,A,[...PR.flat().map(p=>nas(p,N)).filter(p=>p!==A[0]).slice(0,4),nom(k,g,(n+1)%3),nom(k,g,(n+2)%3)],{say:A.join(' '),right:st(A)})]}});
+
+/* ---------- 8: verbs in three numbers ---------- */
+const V=['गाय','निन्द','खाद','लिख','पठ','वय','पाठय','आह्वय'].map(s=>[s+'ति',s+'तः',s+'न्ति']).concat([['करोति','कुरुतः','कुर्वन्ति'],['अस्ति','स्तः','सन्ति']]);
+const SB=['बालकः','बालकौ','बालकाः'],VM=v=>(VERB1[v[0]]||VERB2[v[0]])[0];
+const verbs=V.map(v=>{const z=()=>pick(others(V,v));return{id:v[0],L:[
+ ()=>{const n=R(3);return mc('How many are doing it?',v[n],VACE[n],VACE,{say:v[n]})},
+ ()=>{const n=R(3);return mc('Which verb fits?',`${SB[n]} ____ ।${eng(VM(v))}`,v[n],[...v,z()[n]],{say:SB[n]+' '+v[n]})},
+ ()=>{const n=R(3),o=[0,1,2].filter(i=>i!==n),y=z();return tl('Write the other two numbers.',v[n]+eng(VAC[n]),o.map(i=>v[i]),[y[o[0]],y[o[1]]],{ordered:true,labels:o.map(i=>VAC[i]),say:v.join(', '),right:v.join(' – ')})},
+ ()=>{const n=R(3);return tl('Make a sentence.',`${eng(['one boy','two boys','many boys'][n]+' · '+VM(v))}`,[SB[n],v[n]],[...others(SB,SB[n]),...others(v,v[n])],{say:SB[n]+' '+v[n],right:st([SB[n],v[n]])})}]}});
+
+/* ---------- 9: other forms of I and you. [I-word, you-word, question, answer, English] ---------- */
+const FM=[
+ ['माम्','त्वाम्','{} कः आह्वयति ?','{} गौरीशः आह्वयति ।','Gaurisha calls #.','me','you (one)'],
+ ['आवाम्','युवाम्','{} कौ निन्दतः ?','{} रमेशगोपालौ निन्दतः ।','Ramesha and Gopala blame #.','us two','you two'],
+ ['अस्मान्','युष्मान्','{} के पाठयन्ति ?','{} अध्यापकाः पाठयन्ति ।','The teachers teach #.','us (many)','you (many)'],
+ ['मया','त्वया','{} साकं कः आगच्छति ?','{} सार्धं जनकः आगच्छति ।','Father comes with #.','with me','with you (one)'],
+ ['आवाभ्याम्','युवाभ्याम्','{} सार्धं के पठन्ति ?','{} समं सतीर्थ्याः पठन्ति ।','Classmates study with #.','with us two','with you two'],
+ ['मह्यम्','तुभ्यम्','{} कानि वस्त्राणि प्रियाणि ?','{} कार्पासानि वस्त्राणि प्रियाणि ।','Cotton clothes are dear to #.','to me','to you (one)']];
+const FW=FM.flatMap(r=>[r[0],r[1]]),FE=FM.flatMap(r=>[r[5],r[6]]);
+const forms=FM.flatMap(r=>[0,1].map(a=>{const w=r[a],e=r[5+a],bare=e.replace('with ','').replace('to ',''),blank=r[3].replace('{}','____'),n2=nas(w,'क');return{id:'f'+w,L:[
+ ()=>mc('What does this mean here?',put(r[3],`<u>${n2}</u>`),e,FE,{say:put(r[3],w)}),
+ ()=>mc('Which word fits?',blank+eng(r[4].replace('#',bare)),n2,[...FW,'अहम्','त्वम्','वयम्','यूयम्'].map(x=>nas(x,'क')),{say:put(r[3],w)}),
+ ()=>mc('Someone asks you this. Finish your answer.',put(r[2],r[1-a])+'<br>'+blank,n2,FW.map(x=>nas(x,'क')),{say:put(r[3],w)}),
+ ()=>{const ans=put(r[3],w).replace(' ।','').split(' ');return tl('Build the answer.',put(r[2],r[1-a])+eng(r[4].replace('#',bare)),ans,[nas(r[1-a],'क'),...pickN(others(FW,w).filter(x=>x!==r[1-a]),2).map(x=>nas(x,'क'))],{say:ans.join(' '),right:st(ans)})}]}}));
+forms.push({id:'mama',L:[
+ ()=>mc('What does this mean here?','<u>मम</u> मित्राय और्णं वस्त्रं प्रियम् ।','my',['with me','me','to you (one)','we two'],{say:'मम मित्राय और्णं वस्त्रं प्रियम्'}),
+ ()=>mc('Which word fits?','____ मित्राय और्णं वस्त्रं प्रियम् ।'+eng('My friend likes woollen clothes.'),'मम',['मां','मया','अहं','त्वां','वयं'],{say:'मम मित्राय और्णं वस्त्रं प्रियम्'})]});
+
+/* ---------- 10: with and without. विना may also take the 2nd and 5th case, so those are never offered as wrong ---------- */
+const WITH=['सह','साकम्','सार्धम्','समम्'],AVY={'विना':'without','अपि':'even, also','न':'not','कुत्र':'where?'};
+const avy=[{id:'with4',L:[
+ ()=>{const w=pick(WITH);return mc('What does this mean?',w,'with, along with',Object.values(AVY),{say:w})},
+ ()=>tl('Four words mean “with”. Find all four.','',WITH,Object.keys(AVY),{say:WITH.join(', ')})]},
+ ...Object.keys(AVY).map(k=>({id:k,L:[
+ ()=>mc('What does this mean?',k,AVY[k],[...Object.values(AVY),'with, along with'],{say:k}),
+ ()=>mc('Which word is it?',note(AVY[k]),k,[...Object.keys(AVY),pick(WITH)],{say:k})]}))];
+/* noun, gender, number, English, rest of the sentence, without? */
+const INS=[['बालक','m',0,'boy','सह जनकः आगच्छति ।'],['बालिका','f',0,'girl','साकं महिला गायति ।'],['राम','m',0,'Rama','सार्धं छात्राः पठन्ति ।'],['शिक्षक','m',2,'teacher','सह छात्राः आगच्छन्ति ।'],
+ ['बालिका','f',2,'girl','समं महिला क्रीडति ।'],['बालक','m',1,'boy','सह जनकः गच्छति ।'],['देव','m',0,'God','विना तृणमपि न चलति ।',1],['दया','f',0,'kindness','विना धर्मः न राजते ।',1]];
+const inst=INS.map(([k,g,n,e,rest,out])=>{const w=ins(k,g,n),s=nas(w,rest),bad=[nom(k,g,n),nom(k,g,(n+1)%3),g==='f'?ins(k.slice(0,-1),'m',n):n===2?k+'ाभिः':k+'या',...(out?[]:[g==='f'?k+'यै':k+'ाय',g==='f'?k+'याः':k+'स्य'])].filter(x=>x!==w&&x!==s);return{id:'i'+k+n,L:[
+ ()=>mc('Which form fits?',`____ ${rest}${eng(['one','two','many'][n]+': '+e)}`,s,bad,{say:s+' '+rest}),
+ ()=>{const o=[0,1,2];return tl('Write तृतीया in all three numbers.',nom(k,g,0)+eng(e),o.map(i=>ins(k,g,i)),[nom(k,g,1),nom(k,g,2),bad[2]],{ordered:true,labels:VAC,say:o.map(i=>ins(k,g,i)).join(', '),right:o.map(i=>ins(k,g,i)).join(' – ')})},
+ ()=>{const ans=(s+' '+rest.replace(' ।','')).split(' ');return tl('Build the sentence.',note({बालक0:'Father comes with the boy.',बालिका0:'The woman sings with the girl.',राम0:'The students study with Rama.',शिक्षक2:'The students come with the teachers.',बालिका2:'The woman plays with the girls.',बालक1:'Father goes with the two boys.',देव0:'Without God not even a blade of grass moves.',दया0:'Without kindness, dharma does not shine.'}[k+n]),ans,[bad[0],bad[2]],{say:ans.join(' '),right:st(ans)})}]}});
+
+/* ---------- 11: gender, case, number ---------- */
+const VB=['प्रथमा','द्वितीया','तृतीया','चतुर्थी','सप्तमी'],GN={m:'पुंलिङ्गः',f:'स्त्रीलिङ्गः',n:'नपुंसकलिङ्गः'};
+/* word, genders that are right, case, number, where it stands. The first four are book exercise 5. */
+const LVV=[['मित्राय','n',3,0,'मम मित्राय और्णं वस्त्रं प्रियम् ।'],['वने','n',4,0,'तृणानि वने सन्ति ।'],['एतैः','mn',2,2,'एतैः सह बालिकाः गायन्ति ।'],['तेन','mn',2,0,'तेन विना तृणमपि न चलति ।'],
+ ['मालां','f',1,0,'एषः मालां रचयति ।'],['तन्तुना','m',2,0,'एषः तन्तुना मालां रचयति ।'],['दयया','f',2,0,'दयया विना धर्मः न राजते ।'],['बालकेभ्यः','m',3,2,'बालकेभ्यः कौशेयानि अम्बराणि प्रियाणि ।'],['बालिकाः','f',0,2,'एतैः सह बालिकाः गायन्ति ।'],['कुविन्दौ','m',0,1,'एतौ कुविन्दौ वस्त्राणि वयतः ।']];
+const lvv=LVV.map(([w,gs,v,n,s])=>{const u=s.replace(w,`<u>${w}</u>`),gl=[...gs].map(g=>GN[g]).join(' / '),tr=(g,a,b)=>[g,VB[a],VAC[b]].join('<br>'),right=[gl,VB[v],VAC[n]];return{id:'l'+w,L:[
+ ()=>mc('Which case (विभक्तिः) is the underlined word?',u,VB[v],VB,{say:s}),
+ ()=>mc('Gender, case, number: which is right?',u,tr(gl,v,n),[...others([0,1,2,3,4],v).map(a=>tr(gl,a,n)),...[0,1,2].filter(b=>b!==n).map(b=>tr(gl,v,b)),...['m','f','n'].filter(g=>!gs.includes(g)).map(g=>tr(GN[g],v,n))],{say:w}),
+ ()=>tl('Fill the three boxes.',u,[GN[gs[0]],VB[v],VAC[n]],[...Object.values(GN),...VB,...VAC],{ordered:true,labels:['लिङ्गः','विभक्तिः','वचनम्'],right:right.join(' – '),say:w,check:a=>[...gs].some(g=>GN[g]===a[0])&&a[1]===VB[v]&&a[2]===VAC[n]})]}});
+
+/* ---------- 12: the lesson. [question, answer words, which word to swap, wrong words, English question, English answer] ---------- */
+const TEXT=[['अहं छात्रः । त्वं कः ? अहं शिक्षकः ।','I am a student. Who are you? I am a teacher.'],['युवां कौ ? आवां शिष्यौ । आवां कौ ? युवां शिक्षकौ ।','Who are you two? We two are pupils. Who are we two? You two are teachers.'],['वयं के ? यूयं छात्राः । यूयं काः ? वयं महिलाः ।','Who are we? You are students. Who are you? We are women.'],
+ ['एषः कः ? एषः मालाकारः । सः किं करोति ? एषः मालां रचयति ।','Who is this? This is a garland maker. What does he do? He makes a garland.'],['एषः कीदृशीं मालां रचयति ? सः सुन्दरीं मालां रचयति ।','What kind of garland does he make? He makes a beautiful garland.'],['सः केन सह मालां रचयति ? एषः तन्तुना सह मालां रचयति ।','What does he make the garland with? He makes it with thread.'],
+ ['एतौ कुविन्दौ । एतौ किं कुरुतः ? एतौ वस्त्राणि वयतः ।','These two are weavers. What do they do? They weave cloth.'],['एतौ कीदृशानि वस्त्राणि वयतः ? एतौ अमूल्यानि वस्त्राणि वयतः ।','What kind of cloth do they weave? They weave precious cloth.'],['तुभ्यं कानि वस्त्राणि प्रियाणि ? मह्यं कार्पासानि वस्त्राणि प्रियाणि ।','Which clothes do you like? I like cotton clothes.'],
+ ['तेभ्यः बालकेभ्यः कानि अम्बराणि प्रियाणि ? तेभ्यः कौशेयानि अम्बराणि प्रियाणि ।','Which clothes do those boys like? They like silk clothes.'],['मम मित्राय और्णं वस्त्रं प्रियम् ।','My friend likes woollen clothes.'],
+ ['एते के ? ते चित्रकाराः । एते किं कुर्वन्ति ? एते सुन्दराणि चित्राणि लिखन्ति ।','Who are these? They are painters. What do they do? They draw beautiful pictures.'],['एते के ? एते हरिणाः । एते किं कुर्वन्ति ? ते हरितानि तृणानि खादन्ति ।','What are these? These are deer. What do they do? They eat green grass.'],['हरितानि तृणानि कुत्र सन्ति ? हरितानि तृणानि वने सन्ति ।','Where is the green grass? The green grass is in the forest.'],
+ ['त्वां कः आह्वयति ? मां गौरीशः आह्वयति ।','Who calls you? Gaurisha calls me.'],['युवां कौ निन्दतः ? आवां रमेशगोपालौ निन्दतः ।','Which two blame you two? Ramesha and Gopala blame us two.'],['युष्मान् के प्रशंसन्ति ? अस्मान् सज्जनाः प्रशंसन्ति ।','Who praise you? Good people praise us.'],['युष्मान् के पाठयन्ति ? अस्मान् अध्यापकाः पाठयन्ति ।','Who teach you? The teachers teach us.'],
+ ['त्वया साकं कः आगच्छति ? मया सार्धं जनकः आगच्छति ।','Who comes with you? Father comes with me.'],['युवाभ्यां सार्धं के पठन्ति ? आवाभ्यां समं सतीर्थ्याः पठन्ति ।','Who study with you two? Classmates study with us two.'],['एतैः सह काः गायन्ति ? एभिः समं बालिकाः गायन्ति ।','Who sing with these? The girls sing with them.'],
+ ['तेन विना तृणमपि न चलति ।','Without God not even a blade of grass moves.'],['दयया विना धर्मः न राजते ।','Without kindness, dharma does not shine.']];
+const READ=[
+ ['मालाकारः किं रचयति ?','मालाकारः मालां रचयति',1,['वस्त्रं','चित्रं','तृणं'],'What does the garland maker make?'],
+ ['मालाकारः कीदृशीं मालां रचयति ?','मालाकारः सुन्दरीं मालां रचयति',1,['हरितां','अमूल्यां','प्रियां'],'What kind of garland does he make?'],
+ ['मालाकारः केन मालां रचयति ?','मालाकारः तन्तुना मालां रचयति',1,['तृणेन','वस्त्रेण','चित्रेण'],'What does he make the garland with?'],
+ ['कुविन्दौ कीदृशानि वस्त्राणि वयतः ?','कुविन्दौ अमूल्यानि वस्त्राणि वयतः',1,['हरितानि','और्णानि','कौशेयानि'],'What kind of cloth do the two weavers weave?'],
+ ['बालकेभ्यः कानि अम्बराणि प्रियाणि ?','बालकेभ्यः कौशेयानि अम्बराणि प्रियाणि',1,['कार्पासानि','और्णानि','हरितानि'],'Which clothes do the boys like?'],
+ ['मित्राय कीदृशं वस्त्रं प्रियम् ?','मित्राय और्णं वस्त्रं प्रियम्',1,['कार्पासं','कौशेयं','हरितं'],'What kind of clothes does the friend like?'],
+ ['चित्रकाराः किं कुर्वन्ति ?','चित्रकाराः सुन्दराणि चित्राणि लिखन्ति',2,['वस्त्राणि','तृणानि','अम्बराणि'],'What do the painters do?'],
+ ['हरिणाः किं खादन्ति ?','हरिणाः हरितानि तृणानि खादन्ति',2,['वस्त्राणि','चित्राणि','अम्बराणि'],'What do the deer eat?'],
+ ['एतैः सह काः गायन्ति ?','एतैः सह बालिकाः गायन्ति',2,['महिलाः','मालाः','हरिणाः'],'Who sing with them?'],
+ ['दयया विना कः न राजते ?','दयया विना धर्मः न राजते',2,['जनकः','हरिणः','तन्तुः'],'What does not shine without kindness?']]
+ .map(([q,a,i,alts,e],x)=>({id:'r'+x,q,a:a.split(' '),i,alts,e}));
+const read=READ.map(r=>{const right=st(r.a),sw=w=>st(r.a.map((x,j)=>j===r.i?w:x));return{id:r.id,L:[
+ ()=>mc('What does the question ask?',r.q,r.e,READ.map(x=>x.e),{say:r.q.replace(' ?','')}),
+ ()=>mc('Answer as in the lesson.',r.q+eng(r.e),right,r.alts.map(sw),{say:r.a.join(' ')}),
+ ()=>tl('Build the answer, as in the lesson.',r.q,r.a,r.alts.slice(0,2),{say:r.a.join(' '),right})]}});
+
+/* ---------- 13: book exercises 1 and 2 ---------- */
+const EX1=[['यूयं के ?','','वयं छात्राः',['यूयं छात्राः','अहं छात्रः','वयं छात्रौ','आवां छात्राः'],['यूयं','अहं','छात्रौ']],
+ ['युवां कौ ?','','आवां शिष्यौ',['युवां शिष्यौ','वयं शिष्यौ','आवां शिष्याः','अहं शिष्यः'],['युवां','वयं','शिष्याः']],
+ ['एतौ किं कुरुतः ?','the two weavers','एतौ वस्त्राणि वयतः',['एतौ वस्त्राणि वयति','एतौ वस्त्राणि वयन्ति','एतौ तृणानि वयतः','एषः वस्त्राणि वयतः'],['वयति','वयन्ति','तृणानि']],
+ ['एते किं कुर्वन्ति ?','the painters','एते सुन्दराणि चित्राणि लिखन्ति',['एते सुन्दराणि चित्राणि लिखति','एते सुन्दराणि चित्राणि लिखतः','एते सुन्दराणि चित्राणि खादन्ति','एषः सुन्दराणि चित्राणि लिखन्ति'],['लिखति','लिखतः','खादन्ति']],
+ ['हरितानि तृणानि कुत्र सन्ति ?','','हरितानि तृणानि वने सन्ति',['हरितानि तृणानि वनं सन्ति','हरितानि तृणानि वने अस्ति','हरितानि तृणानि वनेन सन्ति','हरितानि तृणानि वने स्तः'],['वनं','अस्ति','स्तः']],
+ ['त्वया साकं कः आगच्छति ?','','मया साकं जनकः आगच्छति',['त्वया साकं जनकः आगच्छति','मां साकं जनकः आगच्छति','मया साकं जनकः आगच्छन्ति','अहं साकं जनकः आगच्छति'],['त्वया','मां','आगच्छन्ति']],
+ ['युवाभ्यां सह के पठन्ति ?','','आवाभ्यां सह सतीर्थ्याः पठन्ति',['युवाभ्यां सह सतीर्थ्याः पठन्ति','आवां सह सतीर्थ्याः पठन्ति','आवाभ्यां सह सतीर्थ्याः पठति','आवाभ्यां सह सतीर्थ्यः पठन्ति'],['युवाभ्यां','आवां','पठति']],
+ ['युष्मान् के पाठयन्ति ?','','अस्मान् अध्यापकाः पाठयन्ति',['युष्मान् अध्यापकाः पाठयन्ति','वयम् अध्यापकाः पाठयन्ति','अस्मान् अध्यापकाः पाठयति','अस्मान् अध्यापकः पाठयन्ति'],['युष्मान्','वयम्','पाठयति']]];
+const ex1=EX1.map(([q,h,a,bad,ex],x)=>({id:'a'+x,q,a,L:[
+ ()=>mc('Answer in Sanskrit.',q+(h?eng(h):''),a+' ।',bad.map(b=>b+' ।'),{say:a}),
+ ()=>tl('Build the answer.',q+(h?eng(h):''),a.split(' '),ex,{say:a,right:a+' ।'})]}));
+const EX2=[[['अहम्','आवाम्','वयम्'],2,['त्वम्','युवाम्','यूयम्','अस्मान्']],[['केन','काभ्याम्','कैः'],0,['कः','कौ','के','कस्य']],[['निन्दति','निन्दतः','निन्दन्ति'],1,['गायति','गायतः','गायन्ति']],
+ [['गायति','गायतः','गायन्ति'],2,['निन्दति','निन्दतः','निन्दन्ति']],[['अस्ति','स्तः','सन्ति'],2,['अस्तः','असन्ति','कुरुतः']],[['एषः','एतौ','एते'],0,['सः','तौ','एताः','एषा']]];
+const ex2=EX2.map(([r,g,bad])=>({id:'n'+r[0],L:[
+ ()=>{const n=pick(others([0,1,2],g));return mc(`Change it to ${VACE[n]}.`,r[g],r[n],[r[3-g-n],...bad],{say:r[n]})},
+ ()=>{const o=[0,1,2].filter(i=>i!==g);return tl('Write the other two numbers.',r[g]+eng(VAC[g]),o.map(i=>r[i]),bad.slice(0,3),{ordered:true,labels:o.map(i=>VAC[i]),say:r.join(', '),right:r.join(' – ')})}]}));
+
+/* ---------- 14: book exercises 3, 4 and 6 ---------- */
+const EX3=[['मह्यं <u>कार्पासानि</u> वस्त्राणि प्रियाणि ।','मह्यं कीदृशानि वस्त्राणि प्रियाणि',1,['कीदृशं','कीदृशे','कीदृशाः','केन'],{0:['तुभ्यं'],1:['कानि']}],
+ ['एषः <u>तन्तुना</u> मालां रचयति ।','एषः केन मालां रचयति',1,['कः','कां','कस्मै','कुत्र'],{}],
+ ['मां <u>गौरीशः</u> आह्वयति ।','मां कः आह्वयति',1,['कौ','के','केन','किं'],{0:['त्वां']}],
+ ['<u>तेन</u> विना तृणमपि न चलति ।','केन विना तृणमपि न चलति',0,['कः','कौ','कस्मै','कुत्र'],{}]];
+const ex3=EX3.map(([s,a,i,bad,ok],x)=>{const A=a.split(' ');return{id:'q'+x,s,a,L:[
+ ()=>mc('Ask a question about the underlined word.',s,qs(A),bad.map(b=>qs(A.map((w,j)=>j===i?b:w))),{say:a}),
+ ()=>tl('Build the question about the underlined word.',s,A,[...Object.values(ok).flat(),...bad.slice(0,2)],{say:a,right:qs(A)+(ok[0]?` (or ${ok[0][0]} …)`:''),check:g=>same(g.map(w=>{const j=Object.keys(ok).find(j=>ok[j].includes(w));return j===undefined?w:A[j]}),A)})]}});
+const SYN=[['छात्रः','शिष्यः','student'],['महिला','नारी','woman'],['जनकः','पिता','father'],['अम्बरम्','वस्त्रम्','cloth, clothes'],['शिक्षकः','अध्यापकः','teacher']];
+const syns=SYN.map(([a,b,e])=>{const o=SYN.filter(r=>r[0]!==a);return{id:'s'+a,L:[
+ ()=>mc('Which word means the same?',a,b,o.flatMap(r=>[r[0],r[1]]),{say:a+', '+b}),
+ ()=>mc('Which word means the same?',b,a,o.flatMap(r=>[r[0],r[1]]),{say:b+', '+a}),
+ ()=>{const s=syll(b);return tl('Build another word that means the same.',a+eng(e),s,pickN([...new Set(o.flatMap(r=>syll(r[1])))].filter(x=>!s.includes(x)),4),{ordered:true,join:'',say:b})}]}});
+/* sentence, word in brackets, right form, another right form, wrong forms */
+const EX6=[['सह रामः वनं गच्छति','सीता','सीतया','',['सीता','सीतां','सीतायै','सीतेन']],['सार्धम् अहं पठामि','लक्ष्मण','लक्ष्मणेन','',['लक्ष्मणः','लक्ष्मणं','लक्ष्मणाय','लक्ष्मणया']],['समं ते सम्भाषणं कुर्वन्ति','जन','जनैः','जनेन',['जनाः','जनान्','जनस्य','जनाभिः']],
+ ['साकं जनकः दूरदर्शनं पश्यति','सुता','सुतया','',['सुता','सुतां','सुतायै','सुतेन']],['सह रामः हसति','सीता','सीतया','',['सीता','सीतां','सीतायाः','सीतेन']],['समं बालकाः क्रीडन्ति','मित्र','मित्रैः','मित्रेण',['मित्रं','मित्राणि','मित्राय','मित्रया']]];
+const ex6=EX6.map(([s,k,a,alt,bad],x)=>({id:'b'+x,L:[
+ ()=>mc('Fill the blank with the right form.',`____ ${s} । (${k})`,a,bad,{say:a+' '+s}),
+ ()=>tl('Build the whole sentence.',`____ ${s.split(' ')[0]} … । (${k})`,[a,...s.split(' ')],[...bad.slice(0,2),...(alt?[alt]:[])],{say:a+' '+s,right:st([a,s])+(alt?` (${alt} is right too)`:''),check:g=>same(g.map(w=>w===alt?a:w),[a,...s.split(' ')])})]}));
+
+const T='<p>Tap a word to hear it. Read each one aloud.</p>';
+const STEPS=[
+{id:'s1',t:'अहम्, त्वम्',e:'I, we, you',items:pron,pairs:()=>[six.map(([a,n])=>pairOf(PR[a][n],PR[a][n],PRE[a][n]))],
+ learn:()=>'<h2>Talking about ourselves</h2>'+table([PR[0].map((w,n)=>[w,PRE[0][n]])])+'<h2>Talking to someone</h2>'+table([PR[1].map((w,n)=>[w,PRE[1][n]])])+'<p>English has one “you”. Sanskrit has three, so count the people first.</p><p>These words are the same for boys and girls.</p>'},
+{id:'s2',t:'त्वं कः ?',e:'Who are you? Asking and answering',items:who,matchAsk:'Match the question with its answer.',
+ pairs:()=>[WHO.slice(0,6).map(([a,n,k,g])=>{const w=QW(g,n),N=nom(k,g,n);return pairOf('w'+a+n+k,qs([nas(PR[a][n],w),w]),st([nas(PR[1-a][n],N),N]))})],
+ learn:()=>'<p>If I ask <b>you</b>, you answer with <b>I</b>. The word turns round:</p>'+table([['<em>त्वं</em> कः ?','<em>अहं</em> शिक्षकः ।'],['<em>युवां</em> कौ ?','<em>आवां</em> शिष्यौ ।'],['<em>यूयं</em> काः ?','<em>वयं</em> महिलाः ।'],['<em>वयं</em> के ?','<em>यूयं</em> छात्राः ।']],['Question','Answer'])+'<h2>Who?</h2>'+table([QM.map(w=>[w,'पुंलिङ्गः']),QF.map(w=>[w,'स्त्रीलिङ्गः'])])+'<p>Before a consonant, म् is written as a dot: त्व<em>म्</em> + कः → त्व<em>ं</em> कः.</p>'},
+{id:'s3',t:'नामपदानि १',e:'People in the lesson',items:vocab(PEOPLE),pairs:vocabPairs(PEOPLE),learn:()=>T+wordCards(PEOPLE)},
+{id:'s4',t:'नामपदानि २',e:'Things in the lesson',items:vocab(THINGS),pairs:vocabPairs(THINGS),learn:()=>T+wordCards(THINGS)},
+{id:'s5',t:'विशेषणानि',e:'Describing words: cotton, silk, wool…',items:vocab(KINDS),pairs:vocabPairs(KINDS),learn:()=>T+wordCards(KINDS)+'<p>In the lesson they match many clothes: <b>कार्पासानि, कौशेयानि, अमूल्यानि</b> वस्त्राणि.</p>'},
+{id:'s6',t:'क्रियापदानि १',e:'Doing words',items:vocab(VERB1),pairs:vocabPairs(VERB1),learn:()=>T+wordCards(VERB1)+'<p><em>Careful!</em> पठति is reads. प<em>ा</em>ठ<em>य</em>ति is teaches.</p>'},
+{id:'s7',t:'क्रियापदानि २',e:'More doing words',items:vocab(VERB2),pairs:vocabPairs(VERB2),learn:()=>T+wordCards(VERB2)+'<p><em>Careful!</em> गच्छति is goes. <em>आ</em>गच्छति is comes.</p>'},
+{id:'s8',t:'गायति, गायतः, गायन्ति',e:'Doing words for one, two, many',items:verbs,matchAsk:'Match two forms of the same word.',pairs:()=>chunk(V,5).map(g=>g.map(v=>({l:v[0],r:v[1+R(2)],k:v[0],it:v[0]}))),
+ learn:()=>'<p>The doing word matches how many people do it.</p>'+table([['बालकः गाय<em>ति</em>','बालकौ गाय<em>तः</em>','बालकाः गाय<em>न्ति</em>'],['निन्दति','निन्दतः','निन्दन्ति'],['वयति','वयतः','वयन्ति']])+'<h2>Two to learn by heart</h2>'+table([V[8].map(x=>[x,'करोति: does']),V[9].map(x=>[x,'अस्ति: is'])])},
+{id:'s9',t:'माम्, मया, मह्यम्',e:'Me, with me, to me; you, with you, to you',items:forms,pairs:()=>[0,1].map(a=>FM.map(r=>pairOf('f'+r[a],r[a],r[5+a]))),
+ learn:()=>['me and us','you'].map((h,a)=>`<h2>${h}</h2>`+table([[['अहम्','आवाम्','वयम्'],['त्वम्','युवाम्','यूयम्']][a].map((w,n)=>[w,['प्रथमा: who does it'][0]]),[FM[0][a],FM[1][a],FM[2][a]].map(w=>[w,'द्वितीया: calls me, you…']),[FM[3][a],FM[4][a],['अस्माभिः','युष्माभिः'][a]].map(w=>[w,'तृतीया: with…']),[FM[5][a],FM[4][a],['अस्मभ्यम्','युष्मभ्यम्'][a]].map(w=>[w,'चतुर्थी: to, for…'])])).join('')+'<p>आवाम् and युवाम् are used in two rows, and so are आवाभ्याम् and युवाभ्याम्. The sentence tells you which.</p><p><b>मम</b> means “my”.</p><p>You and I turn round in answers here too: <b>त्वां कः आह्वयति ? मां गौरीशः आह्वयति ।</b></p>'},
+{id:'s10',t:'सह, विना',e:'With and without',items:[...avy,...inst],matchAsk:'Match each word with its “with” form.',pairs:()=>[[['रामः','रामेण'],['सीता','सीतया'],['देवः','देवेन'],['दया','दयया'],['मित्रम्','मित्रेण'],['बालिका','बालिकया']].map(([l,r])=>({l,r,k:l}))],
+ learn:()=>'<p><b>सह, साकम्, सार्धम्, समम्</b> all mean <em>with</em>. <b>विना</b> means <em>without</em>.</p><p>The word before them takes <b>तृतीया</b>:</p>'+table([['बालक<em>ेन</em> सह','बालक<em>ाभ्यां</em> सह','बालक<em>ैः</em> सह'],['बालिक<em>या</em> सह','बालिका<em>भ्यां</em> सह','बालिका<em>भिः</em> सह']])+'<p>After र, ष or ऋ, न can turn into ण: रामे<em>ण</em>, मित्रे<em>ण</em>.</p><p><b>दयया विना धर्मः न राजते ।</b><br>Without kindness, dharma does not shine.</p><p>Also: <b>अपि</b> even, also. <b>न</b> not. <b>कुत्र</b> where? (तृणमपि = तृणम् + अपि)</p><p>These little words never change. They are called <b>अव्ययम्</b>.</p>'},
+{id:'s11',t:'लिङ्ग-विभक्ति-वचनानि',e:'Book exercise 5: gender, case, number',items:lvv,matchAsk:'Match the underlined word with its case.',pairs:()=>[[0,1,2,4,8].map(i=>{const [w,,v,,s]=LVV[i];return pairOf('l'+w,s.replace(w,`<u>${w}</u>`),VB[v])})],
+ learn:()=>'<p>Say three things about the word: is it पुंलिङ्गः, स्त्रीलिङ्गः or नपुंसकलिङ्गः? Which विभक्तिः? Which वचनम्?</p>'+table([['प्रथमा','who does it','<em>बालिकाः</em> गायन्ति'],['द्वितीया','what or whom','<em>मालां</em> रचयति'],['तृतीया','with, by','<em>तेन</em> विना, <em>एतैः</em> सह'],['चतुर्थी','to, for','<em>मित्राय</em> प्रियम्'],['सप्तमी','in, on','<em>वने</em> सन्ति']],['Case','Job','In the lesson'])+'<p>Example: <b>वने</b> = नपुंसकलिङ्गः, सप्तमी, एकवचनम्.</p><p><b>तेन</b> and <b>एतैः</b> are the same in पुंलिङ्गः and नपुंसकलिङ्गः. Either is right.</p>'},
+{id:'s12',t:'चतुर्थः पाठः',e:'Read the lesson and answer',items:read,matchAsk:'Match the question with its meaning.',pairs:()=>chunk(READ,5).map(g=>g.map(r=>pairOf(r.id,r.q,r.e))),
+ learn:()=>'<p>Read each part aloud. Tap to hear it.</p><div class="words" style="grid-template-columns:1fr">'+TEXT.map(([s,e])=>`<button data-say="${s}">${s}<small>${e}</small></button>`).join('')+'</div>'},
+{id:'s13',t:'अभ्यासः १',e:'Book exercises 1 and 2: answers, other numbers',items:[...ex1,...ex2],matchAsk:'Match the question with its answer.',pairs:()=>chunk(EX1.map((r,i)=>pairOf('a'+i,r[0]+(r[1]?eng(r[1]):''),r[2]+' ।')),4),
+ learn:()=>'<h2>Answer in Sanskrit</h2><p>Keep the sentence. Put the answer where the question word was, and turn “you” into “I” or “we”.</p>'+table([['त्वां <em>कः</em> आह्वयति ?','मां <em>गौरीशः</em> आह्वयति ।']],['Question','Answer'])+'<h2>Other numbers</h2>'+table([['सः','<em>तौ</em>','<em>ते</em>'],['<em>पठति</em>','पठतः','<em>पठन्ति</em>'],['<em>तेन</em>','<em>ताभ्याम्</em>','तैः']])},
+{id:'s14',t:'अभ्यासः २',e:'Book exercises 3, 4 and 6: questions, synonyms, blanks',items:[...ex3,...syns,...ex6],matchAsk:'Match the words that mean the same.',pairs:()=>[SYN.map(([a,b])=>({l:a,r:b,k:a,it:'s'+a}))],
+ learn:()=>'<h2>Ask about the underlined word</h2><p>The question word takes the same form as the underlined word:</p>'+table([['<u>जनकः</u> आगच्छति ।','<em>कः</em> आगच्छति ?'],['<u>मित्रेण</u> सह पठति ।','<em>केन</em> सह पठति ?'],['<u>सुन्दराणि</u> चित्राणि ।','<em>कीदृशानि</em> चित्राणि ?']],['Sentence','Question'])+'<h2>Same meaning</h2>'+table(SYN.map(([a,b,e])=>[a,b,e]),['Word','Synonym','Meaning'])+'<h2>Fill the blank</h2><p>See सह, साकम्, सार्धम् or समम्? Use तृतीया: (राम) → <b>रामेण</b> सह. (बालिका) → <b>बालिकया</b> सह.</p>'}];
+
+/* ---------- topic list ---------- */
+let mode='hub',step,cur,busy,onAnswer;
+function hub(){mode='hub';clear();$('home').hidden=true;$('title').textContent='चतुर्थः पाठः';const d=STEPS.filter(s=>store.done[s.id]).length;bar(d/STEPS.length);
+ phase(`${d} of ${STEPS.length} steps finished`);const ul=el('ul','hub'),first=STEPS.find(s=>!store.done[s.id]);
+ STEPS.forEach((s,i)=>{const ok=store.done[s.id];
+  btn(`<span>${i+1}</span><span>${s.t}<small>${s.e}</small></span><span class="st ${ok?'ok':''}">${ok?'✓ Done':'Start'}</span>`,()=>openStep(s),ok?'done':s===first?'now':'',el('li','',null,ul))});
+ const m=store.masterDone;
+ btn(`<span>★</span><span>Master test<small>Everything in lesson 4, mixed up</small></span><span class="st ${m?'ok':''}">${m?'✓ Done':'Start'}</span>`,masterIntro,m?'done':!first?'now':'',el('li','',null,ul));
+ btn('← Prathama Exam',()=>location.href='../index.html','plain');
+ const g=el('details','','<summary>For grown-ups</summary><p>Start at any step. Finished steps are remembered in this browser.</p>');
+ let sure=false;btn('Clear all progress',b=>{if(!sure){sure=true;b.textContent='Tap again to clear everything';return}store={done:{},master:{}};save();hub()},'',g)}
+$('home').onclick=()=>{if(syn)syn.cancel();clearTimeout(timer);hub()};
+
+/* ---------- one step: learn, practise, match, last check ---------- */
+let n,last,matched,F,timer;
+const TOP=it=>it.L.length;
+function openStep(s){mode='learn';step=s;n=0;last=null;matched=false;s.items.forEach(i=>{i.lv=0;i.due=0;i.miss=0});clear();$('home').hidden=false;$('title').textContent=s.t;bar(0);phase('Read this first.');
+ el('div','lesson',s.learn()).querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>say(b.dataset.say));btn("I'm ready",next,'go')}
+const prog=()=>bar(step.items.reduce((a,i)=>a+i.lv,0)/step.items.reduce((a,i)=>a+TOP(i),0));
+function next(){mode='practice';hard=false;prog();const I=step.items;
+ if(I.every(i=>i.lv>=TOP(i)))return matched?checkIntro():match(shuffle(step.pairs()),0);
+ phase('Practice. Tricky ones come back again.');
+ let p=I.filter(i=>i.lv<TOP(i)&&i!==last&&i.due<=n);
+ if(p.length){const m=Math.min(...p.map(i=>i.lv));p=p.filter(i=>i.lv===m)}else{p=I.filter(i=>i.lv>=TOP(i)&&i!==last);if(!p.length)p=I.filter(i=>i!==last)}
+ const it=pick(p);last=it;n++;
+ ask(it.L[Math.min(it.lv,TOP(it)-1)](),(ok,q)=>{it.due=n+2;
+  if(ok){it.lv=Math.min(TOP(it),it.lv+1);prog();fb.textContent='साधु! Well done!';say(q.say);timer=setTimeout(next,1100)}
+  else{it.miss++;it.lv=Math.max(0,Math.min(it.lv,TOP(it)-1)-1);prog();el('div','','Not yet. The right answer is:',fb);el('b','',q.right,fb);say(q.say);const b=btn('Next',next,'go',fb);b.focus();b.scrollIntoView({block:'nearest'})}},true)}
+
+function ask(q,cb,idk){clear();cur=q;busy=false;el('p','ask',q.ask);if(q.show)el('div','show',q.show);
+ const finish=(ok,b)=>{if(busy)return;busy=true;stage.querySelectorAll('button').forEach(x=>x.disabled=true);
+  if(mode==='practice'){stage.querySelectorAll('.opts button').forEach(x=>{if(x.o===q.right)x.classList.add('good')});if(b&&!ok)b.classList.add('bad')}cb(ok,q)};
+ if(q.auto){btn('🔊 Hear it again',()=>say(q.say),'go').style.marginBottom='20px';say(q.say)}
+ if(q.opts){const g=el('div','opts');q.opts.forEach(o=>{const b=btn(o,b=>finish(o===q.right,b),'',g);b.o=o})}
+ else{const sl=el('div','slots'),ti=el('div','tiles'),put=q.ans.map(()=>null);
+  const draw=()=>{sl.replaceChildren();put.forEach((p,i)=>{const w=el('label','',q.labels?q.labels[i]:'',sl);btn(p?p.textContent:'&nbsp;',()=>{if(!p||busy)return;put[i]=null;p.disabled=false;p.classList.remove('gone');draw()},p?'':'empty',w).setAttribute('aria-label',p?'Remove '+p.textContent:'Empty space')});ok.disabled=put.includes(null)};
+  q.tiles.forEach(t=>btn(t,b=>{const i=put.indexOf(null);if(i<0)return;put[i]=b;b.disabled=true;b.classList.add('gone');draw()},'',ti));
+  const ok=btn('Check',()=>finish(q.check(put.map(p=>p.textContent))),'go');draw()}
+ if(idk)btn("I don't know yet",()=>finish(false),'plain')}
+
+function match(rounds,r){mode='match';matched=true;clear();phase(rounds.length>1?`Matching round ${r+1} of ${rounds.length}`:'Matching round');el('p','ask',step.matchAsk||'Tap one on the left, then its match on the right.');
+ const g=el('div','match'),L=shuffle(rounds[r]),X=shuffle(rounds[r]);let sel=null,left=L.length;
+ L.forEach((a,i)=>{const lb=btn(a.l,b=>{if(sel)sel.b.classList.remove('sel');sel={a,b};b.classList.add('sel');fb.textContent=''},'',g);lb.L=a;const x=X[i];
+  const rb=btn(x.r,b=>{if(!sel){fb.textContent='Tap one on the left first.';return}
+   if(sel.a.k===x.k){[sel.b,b].forEach(z=>{z.disabled=true;z.classList.add('gone')});fb.textContent='साधु!';if(!--left)btn('Next',()=>r+1<rounds.length?match(rounds,r+1):next(),'go',fb)}
+   else{fb.textContent='Not a match. Try again.';const it=step.items.find(z=>z.id===sel.a.it);if(it){it.lv=TOP(it)-1;it.due=0;it.miss++}}
+   sel.b.classList.remove('sel');sel=null},'',g);rb.R=x})}
+
+function checkIntro(){mode='intro';clear();phase('Last check');el('p','ask',`${step.items.length} questions, no hints. Get them all right to finish this step.`);
+ btn('Start',()=>{F={q:shuffle(step.items),i:0,wrong:[]};checkAsk()},'go')}
+const examQ=it=>{hard=true;const c=TOP(it);const q=it.L[c-1-R(Math.min(2,c))]();hard=false;return q};
+function checkAsk(){mode='check';if(F.i===F.q.length)return checkDone();phase(`Last check: ${F.i+1} of ${F.q.length}`);const it=F.q[F.i];
+ ask(examQ(it),(ok,q)=>{if(!ok)F.wrong.push({it,q});F.i++;checkAsk()})}
+const review=w=>w.forEach(({q})=>el('div','rev',`${q.ask}<div class="show">${q.show||''}</div>Right answer:<b>${q.right}</b>`));
+function checkDone(){clear();if(!F.wrong.length){mode='win';store.done[step.id]=1;save();bar(1);phase('');el('p','show','साधु! साधु!');el('p','ask','This step is finished.');
+  const m=step.items.filter(i=>i.miss).length;el('p','ask',m?`${m} of ${step.items.length} needed extra practice.`:'Not a single miss!');btn('Next step',hub,'go');return}
+ mode='retry';phase('Almost there');F.wrong.forEach(({it})=>{it.lv=Math.max(0,TOP(it)-2);it.miss++;it.due=0});last=null;prog();
+ el('p','ask',`${F.q.length-F.wrong.length} of ${F.q.length} right. Read these, practise them, then try the last check again.`);review(F.wrong);btn('Practise',next,'go')}
+
+/* ---------- master test: 3 questions from each step; a step passes only with all 3 right ---------- */
+function masterIntro(){mode='mintro';clear();$('home').hidden=false;$('title').textContent='Master test';if(store.masterDone){store.master={};store.masterDone=0;save()}
+ const left=STEPS.filter(s=>!store.master[s.id]);bar(1-left.length/STEPS.length);phase(`${STEPS.length-left.length} of ${STEPS.length} parts passed`);
+ el('p','ask',`${left.length*3} mixed questions, no hints. Any part with a mistake is asked again with new questions.`);btn('Start',()=>{F={q:shuffle(left.flatMap(s=>pickN(s.items,3).map(it=>({s,it})))),i:0,wrong:[],parts:left};masterAsk()},'go')}
+function masterAsk(){mode='master';if(F.i===F.q.length)return masterDone();phase(`Question ${F.i+1} of ${F.q.length}`);bar(F.i/F.q.length);const {s,it}=F.q[F.i];
+ ask(examQ(it),(ok,q)=>{if(!ok)F.wrong.push({s,q});F.i++;masterAsk()})}
+function masterDone(){clear();F.parts.forEach(s=>{if(!F.wrong.some(w=>w.s===s))store.master[s.id]=1});const left=STEPS.filter(s=>!store.master[s.id]);bar(1-left.length/STEPS.length);
+ if(!left.length){mode='mwin';store.masterDone=1;save();phase('');el('p','show','साधु! साधु! साधु!');el('p','ask','You know the whole fourth lesson.');btn('Back to all steps',hub,'go');return}
+ save();mode='mretry';phase(`${STEPS.length-left.length} of ${STEPS.length} parts passed`);el('p','ask',`${F.q.length-F.wrong.length} of ${F.q.length} right. Read these carefully:`);review(F.wrong);
+ el('p','ask','Parts to try again: '+left.map(s=>s.t).join(', '));btn('Try these parts again',masterIntro,'go');btn('Practise the steps first',hub,'plain')}
+
+hub();
+</script></body></html>
